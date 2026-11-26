@@ -18,6 +18,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 ROOT = Path(__file__).resolve().parent
 FLE_DIR = ROOT.parent / "fle"
 CATALOG = FLE_DIR / "db" / "sittings.json"
+ANALYSIS = FLE_DIR / "analysis" / "fle-analysis.json"
 DB_PATH = FLE_DIR / "db" / "fle.db"
 MAX_BODY = 200_000
 ATTEMPT_UID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.I)
@@ -278,6 +279,7 @@ class Handler(BaseHTTPRequestHandler):
             "/app.js": (ROOT / "app.js", "text/javascript; charset=utf-8"),
             "/style.css": (ROOT / "style.css", "text/css; charset=utf-8"),
             "/api/sittings": (CATALOG, "application/json; charset=utf-8"),
+            "/api/analysis": (ANALYSIS, "application/json; charset=utf-8"),
         }
         entry = files.get(parsed.path)
         if not entry:

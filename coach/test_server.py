@@ -45,6 +45,16 @@ class ServerTests(unittest.TestCase):
         connection.close()
         return response.status, result
 
+    def get(self, path, host=None):
+        port = self.server.server_port
+        connection = HTTPConnection("127.0.0.1", port)
+        connection.request("GET", path, headers={"Host": host or f"127.0.0.1:{port}"})
+        response = connection.getresponse()
+        raw = response.read()
+        connection.close()
+        result = json.loads(raw) if raw else {}
+        return response.status, result
+
     def test_requires_same_origin_and_valid_payload(self):
         self.assertEqual(self.post({"mode": "review", "text": "answer"}, "https://example.com")[0], 403)
         self.assertEqual(self.post({"mode": "invalid", "text": "answer"})[0], 400)
@@ -192,6 +202,30 @@ class ServerTests(unittest.TestCase):
             server.shutdown()
             server.server_close()
             thread.join()
+
+
+    def test_analysis_pack_loads_from_disk(self):
+        status, data = self.get("/api/analysis")
+        self.assertEqual(status, 200)
+        self.assertIsInstance(data.get("sittings"), list)
+        self.assertEqual(len(data["sittings"]), 11)
+        ids = [sitting["id"] for sitting in data["sittings"]]
+        self.assertIn("2019-pilot-refugee-camp", ids)
+        self.assertIn("2026-spring-telfjordholme", ids)
+        self.assertTrue(all(sitting.get("questions") for sitting in data["sittings"]))
+        # Limb labels may exist, but the pack must not be an API wrapper.
+        self.assertIsInstance(data.get("meta"), dict)
+
+    def test_analysis_pack_requires_valid_host(self):
+        self.assertEqual(self.get("/api/analysis", host="example.com")[0], 403)
+
+    def test_analysis_pack_missing_file_is_explicit(self):
+        missing = Path(tempfile.mkdtemp()) / "missing.json"
+        with patch.object(server, "ANALYSIS", missing):
+            status, result = self.get("/api/analysis")
+        self.assertEqual(status, 500)
+        self.assertIn("Could not read", result["error"])
+
 
 
 if __name__ == "__main__":

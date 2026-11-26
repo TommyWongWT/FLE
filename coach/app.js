@@ -32,6 +32,7 @@ function alignMockChecks(record, sittingId) {
 }
 let state;
 let catalog = [];
+let analysisPack = null;
 let currentAttempt = null;
 let currentTopic = null;
 const clocks = {
@@ -127,6 +128,29 @@ function mock() {
   return alignMockChecks(state.mock.records[key], key);
 }
 function titleFor(id) { return catalog.find((s) => s.id === id)?.title || id || "No sitting"; }
+
+function analysisSitting(id) {
+  if (!analysisPack?.sittings || !id) return null;
+  const exact = analysisPack.sittings.find((s) => s.id === id);
+  if (exact) return exact;
+  if (id === "2019-refugee-camp") return analysisPack.sittings.find((s) => s.id === "2019-pilot-refugee-camp") || null;
+  if (id === "2019-pilot-refugee-camp") return analysisPack.sittings.find((s) => s.id === "2019-refugee-camp") || null;
+  return null;
+}
+function renderAnalysis(target, sittingId) {
+  const el = $(target);
+  if (!el) return;
+  el.replaceChildren();
+  const sitting = analysisSitting(sittingId);
+  if (!sitting) return;
+  el.append(element("p", `Local analysis pack (${sitting.question_count} questions). Limb labels only; not official question wording.`));
+  const list = document.createElement("ol");
+  for (const question of sitting.questions || []) {
+    list.append(element("li", question.question_text || (question.limbs || []).join("; ")));
+  }
+  el.append(list);
+}
+
 function fillSelect(id, value) {
   const select = $(id);
   select.replaceChildren(new Option("Select a sitting", ""));
@@ -183,6 +207,7 @@ function renderLearning() {
   $("learn-crosscheck").value = l.crosscheck;
   fillSelect("learn-sitting", l.sitting);
   showLinks("learn-links", l.sitting, false);
+  renderAnalysis("learn-analysis", l.sitting);
   renderLearningStatus();
 }
 function createAttempt(sitting = "", fields = []) {
@@ -216,6 +241,7 @@ function renderAttempt() {
   $("attempt-fields").textContent = a.fields?.length ? `Study focus: ${fieldNames(a.fields)}` : "";
   for (const key of ["question", "context", "answer", "evidence", "feedback", "crosscheck", "next"]) $(`attempt-${key}`).value = a[key] ?? "";
   showLinks("document-links", a.sitting);
+  renderAnalysis("attempt-analysis", a.sitting);
   renderClocks();
 }
 function renderTopics() {
@@ -260,6 +286,7 @@ function renderMock() {
   $("mock-goal").value = m.goal;
   $("mock-notes").value = m.notes;
   showLinks("mock-links", state.mock.sitting);
+  renderAnalysis("mock-analysis", state.mock.sitting);
   const list = $("mock-checklist");
   list.replaceChildren();
   m.checks.forEach((checked, index) => {
@@ -404,8 +431,14 @@ async function start() {
     const syllabusUrl = new URL(syllabus.drive_url);
     if (syllabusUrl.protocol !== "https:" || syllabusUrl.hostname !== "drive.google.com") throw new Error("Invalid syllabus link.");
     $("syllabus-link").href = syllabusUrl.href;
+    const analysisResponse = await fetch("/api/analysis");
+    if (!analysisResponse.ok) throw new Error(`Local analysis pack HTTP ${analysisResponse.status}`);
+    const analysisData = await analysisResponse.json();
+    if (!Array.isArray(analysisData.sittings) || !analysisData.sittings.length) throw new Error("Invalid local analysis pack.");
+    analysisPack = analysisData;
+    notice(`Local analysis pack loaded from disk (${analysisData.sittings.length} sittings). No external analysis API is used.`);
   } catch (error) {
-    notice(`Could not load the sitting catalog: ${error.message}. Restart the server and reload.`);
+    notice(`Could not load the sitting catalog or local analysis pack: ${error.message}. Restart the server and reload.`);
     return;
   }
   document.querySelectorAll("nav button").forEach((button) => button.addEventListener("click", () => {

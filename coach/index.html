@@ -55,6 +55,7 @@
           <p>Choose a sitting, open its scenario, and select a question yourself. The catalog does not map questions to fields, so check that the question fits your focus. Avoid the examiner's report until after your unaided attempt.</p>
           <label>Past-paper sitting<select id="learn-sitting"></select></label>
           <div id="learn-links" class="links"></div>
+          <div id="learn-analysis" class="muted"></div>
           <button id="learn-practice">Start past-paper attempt</button>
         </div>
       </section>
@@ -68,6 +69,7 @@
               <div class="row"><label>Sitting<select id="attempt-sitting"></select></label><label>Question number / title<input id="attempt-question" placeholder="e.g. Question 1"></label></div>
               <p id="attempt-fields" class="muted"></p>
               <div id="document-links" class="links"></div>
+              <div id="attempt-analysis" class="muted"></div>
               <label>Question and relevant scenario context<textarea id="attempt-context" rows="4" placeholder="Summarise the question and relevant scenario details."></textarea></label>
               <label>Your answer<textarea id="attempt-answer" rows="10" placeholder="Write your own answer here..."></textarea></label>
               <div class="timer"><span>Active time <strong id="practice-time">00:00:00</strong></span><button id="practice-toggle" class="secondary">Start timer</button><span class="muted">Stop or pause anytime; time is not an exam limit.</span></div>
@@ -103,7 +105,7 @@
           <div class="mock-clock"><span>Working time remaining</span><strong id="mock-time">06:00:00</strong><span id="mock-session">Session: 00:00:00</span></div>
           <div class="actions"><button id="mock-toggle">Start mock</button><button id="mock-reset" class="secondary">Reset mock timer</button></div>
           <p class="muted">The session goal is a reminder, not a limit. Pausing, closing or hiding the page stops the timer. The checklist follows the selected sitting's question count. Create one practice attempt per question; answers are saved in the browser and also under fle/&lt;sitting-id&gt;/attempts/.</p>
-          <div id="mock-links" class="links"></div><h3>Question checklist</h3><div id="mock-checklist"></div>
+          <div id="mock-links" class="links"></div><div id="mock-analysis" class="muted"></div><h3>Question checklist</h3><div id="mock-checklist"></div>
           <label>Mock review and next actions<textarea id="mock-notes" rows="5" placeholder="Reflect on timing, coverage and recurring issues."></textarea></label>
         </div>
       </section>
