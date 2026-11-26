@@ -15,6 +15,7 @@ The sitting this repo is aimed at is **23 March 2027 (Hong Kong time only)**. Ap
 - `notes/` — durable notes from grill-me or pstack sessions
 - `fle/TIMELINE.md` — dates and a week-by-week plan for the 23 March 2027 sitting (Hong Kong time)
 - `fle/db/` — past-paper catalog (metadata and Drive pointers only, including question counts)
+- `fle/analysis/` — local coach analysis pack (limb labels, themes, and flags; no official stems and no external API)
 - `fle/<sitting-id>/` — my own answers, attempts, and marking-theme notes, by sitting
 - `fle/technical-submission/` — Technical Submission draft and word counter
 - `prompts/grill-me-fle.md` — grill-me playbook for FLE answers
@@ -22,6 +23,10 @@ The sitting this repo is aimed at is **23 March 2027 (Hong Kong time only)**. Ap
 ## Past-paper database
 
 The 11 official sittings are indexed in `fle/db/sittings.json` and `fle/db/fle.db`, including each paper's question count and any named parts. Official scenario PDFs, examiner reports, guidance, and syllabus stay off GitHub; open them from [this Drive folder](https://drive.google.com/drive/folders/1lF5rH6ckpH3ZeRI6DLLNUOjzqqTm-s8u). Notes may quote exam text.
+
+## Analysis pack
+
+Derived sitting notes for local coaching live in [`fle/analysis/`](fle/analysis/). The coach loads `fle/analysis/fle-analysis.json` from disk over `/api/analysis`; it does not call an external or user-supplied analysis API. The pack does not include official question stems or official PDFs.
 
 ## HTML study coach
 

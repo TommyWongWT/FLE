@@ -1,0 +1,2110 @@
+{
+  "meta": {
+    "title": "ICE Further Learning Exam past-paper analysis",
+    "prepared": "2026-11-26",
+    "timezone": "Asia/Shanghai",
+    "syllabus_modules": {
+      "M1": "procurement",
+      "M2": "management and leadership",
+      "M3": "project appraisal and finance",
+      "M4": "health, safety, welfare and risk",
+      "M5": "sustainability"
+    },
+    "notes": [
+      "All content is taken from the sitting PDFs, ICE_exams_syllabus.pdf and ICE_Further_Learning_Exam_guidance.pdf. Nothing is invented.",
+      "This is the repo-safe edition: official question stems have been removed. question_text holds short limb labels only (not official ICE wording). Official PDFs, raw extracts, Appendix A OCR and Drive URLs are not included.",
+      "Joe's plans in the markdown files are not examiner model answers.",
+      "Duration sources differ: syllabus §7.1 = 6 hours; Guidance v1 r5 (7 July 2026) p.3 = seven hours including one hour’s break; ice.org.uk (26 Nov 2026) = 6 hours writing plus an extra hour for breaks; examiner reports already say seven-hour exam from 2023 spring (not 2024 spring). Slight tension in Guidance p.3 vs p.11 on 6 hours writing + break vs a 7-hour platform window including the break. 2027 candidates should follow the current Guidance and ice.org.uk.",
+      "Part A Technical Statement/Report (from autumn 2021): 500 words plus appendix; both parts must be passed.",
+      "Corrected 2026-11-26 (Asia/Hong_Kong): duration wording, Telfjordholme Part B table flag, Cross Bay Link plagiarism/resit/External Examiner wording, Withernsea confirmed-plagiarism count.",
+      "Further corrected 2026-11-26 (Asia/Hong_Kong), supplement checks: Gautrain wording: questions are about the project as it was in 2004, before procurement; Regency Plagiarised Fail column (1+1) and printed Spring Examination 2025 heading typo on the autumn report (flagged, not silently corrected); 2021 spring question-count reduction hedged (some failing candidates may have been short of time; later sittings used fewer questions for more writing time).",
+      "Syllabus module tags are Joe's judgement, not official examiner labels. Joe's plans are plans, not official model answers."
+    ],
+    "extraction_issues": [
+      "Image-only maps/figures in all scenarios.",
+      "Appendix A model answer plans image-only for 2023 autumn and 2024-2026; recovered by OCR with character errors.",
+      "Nieuhaven Part A table fail-column 84 inconsistent with 123 marked / 76 pass / 62%.",
+      "Telfjordholme Part A resubmission row 23/7/6/70% does not add; keep 70% as the official narrative rate and do not invent counts.",
+      "Telfjordholme Part B official table printed 94 / 45 / 45 / 52%. 45+45=90≠94 and 45/94≈47.9%≠52%. Printed figures retained; not rewritten as 45/94=52%.",
+      "Nieuhaven prints a 41% figure for how many Part B passers also passed Part A, but the true share is unclear; it contradicts earlier reports and other sentences in the same report. Leave the flag; do not silently change the number.",
+      "Wamala Q1 PDF line-break 'ad dressed' corrected to 'addressed'.",
+      "Autumn 2025 examiners' report cover and running headers correctly say Autumn 2025 (Version 1 Revision 0 - 16 March 2026), but a heading 'Spring Examination 2025' is printed above the Regency Restoration / 150-candidate results (spring 2025 was Withernsea). Flag only; do not silently correct the official heading. The printed table has five headings (how many sat, pass, fail, Plagiarised Fail, pass rate). Figures: Part A 126, 60, 65, one Plagiarised Fail, 48%; Part B 150, 82, 67, one Plagiarised Fail, 55%. Those two 1s are Plagiarised Fail, not 'other'."
+    ],
+    "next_sitting_note": "Prep pack is aimed at the 23 Mar 2027 HKT sitting (date not printed in these PDFs).",
+    "pack": "repo-safe"
+  },
+  "sittings": [
+    {
+      "id": "2019-pilot-refugee-camp",
+      "year": 2019,
+      "season": "pilot",
+      "title": "Refugee Camp (Syrian Crisis IDP Camp)",
+      "exam_date": "2019-09-03",
+      "pilot": true,
+      "question_count": 6,
+      "files": {
+        "analysis": "2019-pilot-refugee-camp.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2019_refugee-camp.pdf",
+          "report": "FLE_examiners_report_2019_refugee-camp.pdf"
+        }
+      },
+      "results": {
+        "sat": 17,
+        "passed": 14,
+        "part_b_pass_rate": 0.82,
+        "part_a": null,
+        "notes": "UK pilot; no Part A. Dual academic/industry marking."
+      },
+      "scenario": {
+        "key_facts": [
+          "Camp for up to 50,000 in Southern Turkey; exact site to be recommended.",
+          "Horizons: 6 months, 5 years, 15 years+; fully demountable and recyclable.",
+          "UNHCR figures in paper: 65.6m displaced, 22.5m refugees, 5.5m from Syria.",
+          "IFRC shelter aims and Sphere standards (WASH, food, shelter, health); 17 SDGs listed.",
+          "Provisions: food centres, medical, community centre, schools."
+        ],
+        "stakeholders": [
+          "refugees/IDPs",
+          "host government",
+          "local population",
+          "UN",
+          "IFRC",
+          "contractor",
+          "local authorities"
+        ],
+        "constraints": [
+          "6-month 50,000-shelter target",
+          "local timber insufficient; some from Ukraine and Russia",
+          "host-country reluctance"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Factors for researching and recommending a location",
+            "How to prioritise them with justification when they cannot all be met"
+          ],
+          "syllabus": [
+            "M3",
+            "M4",
+            "M5",
+            "M2"
+          ],
+          "themes": [
+            "project appraisal",
+            "risk",
+            "stakeholders",
+            "H&S"
+          ],
+          "examiner_points": [
+            "Two parts: factors and prioritisation.",
+            "Strong: PESTLE, structured risk assessment, Maslow for needs, workforce as well as resident safety, camp over time, scoring and CBA, recommend to client.",
+            "Weak: some geographic issues only; few used Module 3 appraisal techniques; little long-term operating thinking."
+          ],
+          "question_text": "Factors for researching and recommending a location; How to prioritise them with justification when they cannot all be met",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Contributing factors to in-camp and camp-vs-host conflict",
+            "How design might address them"
+          ],
+          "syllabus": [
+            "M2",
+            "M5",
+            "M4",
+            "M1"
+          ],
+          "themes": [
+            "stakeholders",
+            "ethics",
+            "sustainability",
+            "H&S"
+          ],
+          "examiner_points": [
+            "Strong: systematic (e.g. PESTLE) approach, risks over time, stakeholder engagement, risk-based design for emergency vs township.",
+            "Weak: subjective assumptions, no change over time, no engagement, lay-person design."
+          ],
+          "question_text": "Contributing factors to in-camp and camp-vs-host conflict; How design might address them",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Which SDGs the project could contribute to",
+            "How those goals could influence design"
+          ],
+          "syllabus": [
+            "M5",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs"
+          ],
+          "examiner_points": [
+            "Weak: little reasoning; single-sentence design (e.g. add a school for Goal 4).",
+            "Strong: systematic relevant goals; design over time (temporary generators/tankers vs ISO 14001, BREEAM, CEEQUAL, water harvesting, rooftop solar); deeper reading of education as life-long learning and construction skills training."
+          ],
+          "question_text": "Which SDGs the project could contribute to; How those goals could influence design",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "(a1) Investigation focus on design and construction",
+            "(a2) Documentation/evidence to provide",
+            "(b) Contractor tasks before restart to prevent recurrence"
+          ],
+          "syllabus": [
+            "M4",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "incident investigation"
+          ],
+          "examiner_points": [
+            "Treated as three questions; several missed documentation.",
+            "Few recognised the injured person was a refugee not a site worker.",
+            "Some pasted CDM without context.",
+            "Strong: qualitative/quantitative techniques, ISO 45001/OHSAS 18001, risk assessments, plans, register, audits.",
+            "Weak part B: superficial or omitted."
+          ],
+          "stated_role": "contractor",
+          "question_text": "(a1) Investigation focus on design and construction; (a2) Documentation/evidence to provide; (b) Contractor tasks before restart to prevent recurrence",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Impacts and risks of a widespread supply chain (not only the Ukraine/Russia prelude)",
+            "How the contractor might manage them"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M5",
+            "M2"
+          ],
+          "themes": [
+            "procurement",
+            "supply chain",
+            "risk",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Some questioned Ukrainian timber and missed the wider supply-chain question.",
+            "None referenced ISO 9001 or quality-standard procurement.",
+            "Strong: political, economic, contractual and environmental risks.",
+            "Weak: shallow discussion."
+          ],
+          "stated_role": "contractor",
+          "question_text": "Impacts and risks of a widespread supply chain (not only the Ukraine/Russia prelude); How the contractor might manage them",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 6,
+          "limbs": [
+            "Project-management options",
+            "How to manage or mitigate the shortfall"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M2"
+          ],
+          "themes": [
+            "programme recovery",
+            "project management"
+          ],
+          "examiner_points": [
+            "Do not waste words criticising the scenario.",
+            "Strong: systematic planning/scheduling, performance management, LEAN, BIM."
+          ],
+          "question_text": "Project-management options; How to manage or mitigate the shortfall",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2021-spring-ppp-island-transport",
+      "year": 2021,
+      "season": "spring",
+      "title": "PPP Island Transport Infrastructure Improvements",
+      "exam_date": "2021-03-31",
+      "pilot": true,
+      "question_count": 6,
+      "files": {
+        "analysis": "2021-spring-ppp-island-transport.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2021_spring_ppp-island-transport.pdf",
+          "report": "FLE_examiners_report_2021_spring_ppp-island-transport.pdf"
+        }
+      },
+      "results": {
+        "volunteered": 48,
+        "sat": 41,
+        "passed": 18,
+        "part_b_pass_rate": 0.44,
+        "part_a": null,
+        "notes": "Postponed from Oct 2020 to online invigilation (Covid-19). The report says some failing candidates may have been short of time; later sittings used fewer questions so candidates would have more writing time."
+      },
+      "scenario": {
+        "key_facts": [
+          "Saint Thomas, 250km off Africa, 1200km2, pop 90,547 (2015); New Port 12,310 (2010).",
+          "30-year Municipal Strategic Plan; pop +20%; Social Value and UN SDGs.",
+          "World Bank £730m PPP: railway New Port–St Jean (7.3km tunnel + viaducts), hubs, road improvements, 30-year O&M.",
+          "OpCo: 7-year D&B then 23-year O&M; municipal staff transfer; handback standards.",
+          "Offshore/onshore wind potential 75% of energy by 2030."
+        ],
+        "stakeholders": [
+          "World Bank and Technical Advisor",
+          "Municipal Authority",
+          "OpCo",
+          "residents",
+          "farmers",
+          "environmental campaign group and media star",
+          "transferred workforce"
+        ],
+        "constraints": [
+          "remote logistics",
+          "limited local skills",
+          "sett-road character",
+          "unique ecosystems"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Internal and external environments",
+            "Influence on culture and management processes",
+            "How moral issues influence leadership and management"
+          ],
+          "syllabus": [
+            "M2",
+            "M5",
+            "M1"
+          ],
+          "themes": [
+            "leadership",
+            "stakeholders",
+            "ethics"
+          ],
+          "examiner_points": [
+            "Strong: stakeholders, objectives, KPIs, RACI, audit trails, ICE Code of Conduct, SDGs.",
+            "Weak: no environments, no culture, no moral conflicts."
+          ],
+          "question_text": "Internal and external environments; Influence on culture and management processes; How moral issues influence leadership and management",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Balance political cost/funding concerns with growth ambitions",
+            "Control cost and demonstrate lifetime economic benefit",
+            "Work with stakeholders to maximise social value"
+          ],
+          "syllabus": [
+            "M3",
+            "M5",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "project appraisal",
+            "social value",
+            "sustainability",
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "Strong: business case, multipliers, EVA, risk/VE, NEC target cost, local jobs/training/supply chain, SDGs.",
+            "Weak: CBA not extended to long-term growth; stakeholder management without social value."
+          ],
+          "question_text": "Balance political cost/funding concerns with growth ambitions; Control cost and demonstrate lifetime economic benefit; Work with stakeholders to maximise social value",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Principal risks and opportunities across design, construction, maintenance and operation",
+            "How to manage them over the lifetime to achieve objectives"
+          ],
+          "syllabus": [
+            "M4",
+            "M3",
+            "M1",
+            "M2",
+            "M5"
+          ],
+          "themes": [
+            "risk",
+            "whole-life"
+          ],
+          "examiner_points": [
+            "Strong: PESTLE, tables by phase, links to syllabus modules, opportunities.",
+            "Weak: superficial risks; few systematic prioritisation processes; time-constrained generic answers."
+          ],
+          "text_artefacts": [
+            "PDF missing possessive apostrophe in 'the projects objectives'"
+          ],
+          "question_text": "Principal risks and opportunities across design, construction, maintenance and operation; How to manage them over the lifetime to achieve objectives",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Logistical constraints, sustainability concerns, and influence on the supply chain",
+            "Programme management to avoid delays"
+          ],
+          "syllabus": [
+            "M1",
+            "M5",
+            "M3"
+          ],
+          "themes": [
+            "supply chain",
+            "sustainability",
+            "programme"
+          ],
+          "examiner_points": [
+            "Most understood constraints; not all applied further learning.",
+            "Strong: corruption and existing infrastructure; international contracts/quality; local materials; stockpiles; critical path; alternatives.",
+            "Few recognised longer-term social/economic benefit of local supply."
+          ],
+          "question_text": "Logistical constraints, sustainability concerns, and influence on the supply chain; Programme management to avoid delays",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Develop and implement a project-specific Health Management Plan",
+            "Main health risks, prioritisation and management"
+          ],
+          "syllabus": [
+            "M4",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "health",
+            "welfare"
+          ],
+          "examiner_points": [
+            "Few recognised illness often exceeds accidents in days lost.",
+            "Weak: generic H&S, ignored health focus; many failed to identify main health risks despite the wording.",
+            "No candidate mentioned infectious disease despite a pandemic exam.",
+            "Strong: senior ownership, training, controls; heat/hydration/skin cancer, smoking; ERIC and international standards; few mentioned screening or local health authorities."
+          ],
+          "question_text": "Develop and implement a project-specific Health Management Plan; Main health risks, prioritisation and management",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 6,
+          "limbs": [
+            "Identify a specific technical challenge",
+            "Address it innovatively, sustainably and affordably"
+          ],
+          "syllabus": [
+            "M5",
+            "M3",
+            "M1"
+          ],
+          "themes": [
+            "technical challenge",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Last question; some short because of time.",
+            "Strong: technical knowledge plus environmental, cost and PM controls; local materials and skills.",
+            "This question type was not repeated; Part A later covers technical evidence."
+          ],
+          "question_text": "Identify a specific technical challenge; Address it innovatively, sustainably and affordably",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2021-autumn-victoria-station",
+      "year": 2021,
+      "season": "autumn",
+      "title": "Victoria Station Upgrade",
+      "exam_date": null,
+      "pilot": true,
+      "question_count": 5,
+      "files": {
+        "analysis": "2021-autumn-victoria-station.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2021_autumn_victoria-station.pdf",
+          "report": "FLE_examiners_report_2021_autumn_victoria-station.pdf"
+        }
+      },
+      "results": {
+        "volunteered": 50,
+        "dropped_out": 11,
+        "sat": 39,
+        "notes": "First Part A Technical Statement. 12 UK resits (no Part A required): 3 no-shows, 4/9 sat passed (44.4%), 5 failed. Of 30 HK who sat both: 13 (43.3%) passed both, 5 (16.7%) failed both, 3 (10%) failed A passed B, 9 (30%) passed A failed B.",
+        "part_a_marker_agreement": 0.77,
+        "part_b_marker_agreement": 0.9,
+        "avg_word_count_part_b": 2500,
+        "failed_typical_word_count": 1300
+      },
+      "scenario": {
+        "key_facts": [
+          "Victoria Underground: >100 million users/year; AM-peak crowding behind gates.",
+          "VSU: congestion relief, modernisation, step-free access; TfL Investment programme; Vision Zero; Social Value.",
+          "Works: new North ticket hall, enlarged Victoria line hall, 9 escalators, low-level tunnel, new lifts, NR interchange.",
+          "Phase 1 congestion relief; Phase 2 ambience, incremental funding. Asbestos first."
+        ],
+        "stakeholders": [
+          "TfL",
+          "Network Rail",
+          "retailers",
+          "offices",
+          "residents",
+          "hotels",
+          "taxis",
+          "buses",
+          "Victoria Palace Theatre"
+        ],
+        "constraints": [
+          "live operational station",
+          "utilities and two major sewers",
+          "listed buildings",
+          "taxi/pedestrian access",
+          "Environmental Statement limits"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "How vision/objectives influence procurement",
+            "Best-suited form of contract",
+            "Effect on supply-chain development"
+          ],
+          "syllabus": [
+            "M1",
+            "M5",
+            "M4",
+            "M2"
+          ],
+          "themes": [
+            "procurement",
+            "contracts",
+            "supply chain",
+            "social value"
+          ],
+          "examiner_points": [
+            "Strong: start from vision; Social Value and Vision Zero; ISO 9001 and PEP; risk allocation; NEC SMART targets or Option C target cost; NEC4 BIM/CDE; Pay for Safety Merit Scheme; supply chain linked to local economy and competence."
+          ],
+          "question_text": "How vision/objectives influence procurement; Best-suited form of contract; Effect on supply-chain development",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "What else belongs in the final Project Estimate",
+            "How BIM and digital transformation help cost, time and quality"
+          ],
+          "syllabus": [
+            "M3",
+            "M1",
+            "M4"
+          ],
+          "themes": [
+            "project appraisal",
+            "BIM",
+            "risk"
+          ],
+          "examiner_points": [
+            "Strong: unforeseen ground, complex site, stakeholders, VE, 73% over budget / 70% late statistic, costed risk, sensitivity, insurance, TfL benchmarking; BIM 3–7D, clash avoidance, H&S."
+          ],
+          "question_text": "What else belongs in the final Project Estimate; How BIM and digital transformation help cost, time and quality",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Actions to permit safe working to continue",
+            "How to investigate",
+            "How to reassure stakeholders"
+          ],
+          "syllabus": [
+            "M4",
+            "M2",
+            "M5"
+          ],
+          "themes": [
+            "H&S",
+            "incident investigation",
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "Many jumped to investigation before making the site safe.",
+            "Good: make safe, care for injured, counselling, preserve scene, public safety, ERIC, RIDDOR, tunnel evacuation, witnesses, documents, EMP for fuel, Vision Zero Action Plan, RACI communication."
+          ],
+          "question_text": "Actions to permit safe working to continue; How to investigate; How to reassure stakeholders",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Translate TfL objectives into a VSU Social Value Charter",
+            "Which SDGs might be accommodated",
+            "Influence on project management, design and construction"
+          ],
+          "syllabus": [
+            "M5",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "social value",
+            "SDGs",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Cut-and-paste SDGs add little; Maslow without explanation adds little.",
+            "Good: link Charter to TfL and the case study; ethics; jobs/training (Goals 8 and 10) to procurement; lower-cement innovation and SuDS."
+          ],
+          "question_text": "Translate TfL objectives into a VSU Social Value Charter; Which SDGs might be accommodated; Influence on project management, design and construction",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Key stakeholders and managing conflicting needs",
+            "As nominated Engineer, set VE process, objectives and value indicators and manage implementation"
+          ],
+          "syllabus": [
+            "M2",
+            "M3",
+            "M1"
+          ],
+          "themes": [
+            "stakeholders",
+            "value engineering"
+          ],
+          "examiner_points": [
+            "Strong: RACI/SIPOC, named local stakeholders, VE connected to stakeholders, staged VE, lessons-learnt stage.",
+            "Weak: disconnected stakeholder and VE limbs."
+          ],
+          "stated_role": "nominated Engineer",
+          "question_text": "Key stakeholders and managing conflicting needs; As nominated Engineer, set VE process, objectives and value indicators and manage implementation",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2022-autumn-wamala-ward",
+      "year": 2022,
+      "season": "autumn",
+      "title": "Wamala Ward",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2022-autumn-wamala-ward.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2022_autumn_wamala-ward.pdf",
+          "report": "FLE_examiners_report_2022_autumn_wamala-ward.pdf"
+        }
+      },
+      "results": {
+        "sat": 84,
+        "origins": "82 Hong Kong, 1 Oman, 1 Australia",
+        "part_a": {
+          "marked": 81,
+          "pass": 54,
+          "fail": 27,
+          "rate": 0.67
+        },
+        "part_b": {
+          "marked": 83,
+          "pass": 45,
+          "fail": 38,
+          "rate": 0.54
+        },
+        "notes": "82% of Part B passers also passed Part A. 65% of those registered for online modules passed Part B. Two unattributed-paste papers flagged (not judged plagiarism)."
+      },
+      "scenario": {
+        "key_facts": [
+          "Wamala Ward, Nansana, Wakiso: 8 km2 recently urbanised Kampala quadrant; population trebled in a decade, forecast to do so again by 2035.",
+          "20-year WDS and IDS; World Bank grants reviewed every 5 years; Uganda TI rank 140/180.",
+          "Papyrus swamps; Kabaka Ssuna tomb; poor earth roads; contaminated water; little SuDS.",
+          "Future mass transit 40,000 pphpd per corridor. Short-term international contractors; medium-term local capacity."
+        ],
+        "stakeholders": [
+          "Nansana Municipal Council",
+          "Ugandan Government",
+          "World Bank",
+          "residents",
+          "taxi/minibus operators",
+          "international then local contractors"
+        ],
+        "constraints": [
+          "corruption",
+          "poor drainage and water quality",
+          "no local rail",
+          "seasonal impassable roads"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Short/medium/longer-term risks and opportunities addressable by procurement",
+            "What the strategy might be",
+            "How it should be implemented and managed"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M2"
+          ],
+          "themes": [
+            "procurement",
+            "risk",
+            "corruption",
+            "supply chain"
+          ],
+          "examiner_points": [
+            "Strong: inflation and legislative change, changing social risk, early drainage/sanitation, FIDIC Orange Book then NEC, SMART KPIs.",
+            "Weak: insufficient risks, little procurement knowledge, weak implementation."
+          ],
+          "text_artefacts": [
+            "PDF line-break 'ad dressed' corrected to 'addressed'"
+          ],
+          "question_text": "Short/medium/longer-term risks and opportunities addressable by procurement; What the strategy might be; How it should be implemented and managed",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "How sustainability might be achieved",
+            "Managing conflicting ethical issues"
+          ],
+          "syllabus": [
+            "M5",
+            "M2"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs",
+            "ethics",
+            "corruption"
+          ],
+          "examiner_points": [
+            "Strong: 5–6 SDGs in context, Brundtland, TBL, KPIs, anti-corruption linked to ICE Code.",
+            "Few covered five anti-corruption strands (legislation e.g. FCPA, contract e.g. NEC4 91.8, culture, fair payment, personal Code).",
+            "Weak: all 17 SDGs, no depth, ethics omitted."
+          ],
+          "question_text": "How sustainability might be achieved; Managing conflicting ethical issues",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Short-term actions as project manager",
+            "Long-term actions"
+          ],
+          "syllabus": [
+            "M4",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "incident investigation",
+            "public health"
+          ],
+          "examiner_points": [
+            "Treat as an H&S incident, not a medical essay.",
+            "Good: suspend, investigate (event tree), communicate, design-out (cover drains), zero-harm leadership.",
+            "Poor: no H&S framing; one pasted cholera/Covid procedures without relevance."
+          ],
+          "stated_role": "project manager",
+          "question_text": "Short-term actions as project manager; Long-term actions",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Manage reliable delivery of non-local materials",
+            "Leadership issues in the longer-term supply-chain programme"
+          ],
+          "syllabus": [
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "supply chain",
+            "leadership"
+          ],
+          "examiner_points": [
+            "First limb often better than the second; some answers only half a page (time).",
+            "Good: ISO 9001, seasonal access, BIM/CDE, One-Team culture, ethics, diversity."
+          ],
+          "question_text": "Manage reliable delivery of non-local materials; Leadership issues in the longer-term supply-chain programme",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Develop and present a comprehensive plan diagnosing year-5 failure",
+            "Assure Council and Government the next 15 years will achieve IDS/WDS objectives"
+          ],
+          "syllabus": [
+            "M3",
+            "M5",
+            "M2"
+          ],
+          "themes": [
+            "programme recovery",
+            "value engineering",
+            "governance"
+          ],
+          "examiner_points": [
+            "Better: EVA, critical path, CBA, VE, lean, BIM.",
+            "Weak: short, no recovery report, no analysis of why performance failed or need for change management."
+          ],
+          "question_text": "Develop and present a comprehensive plan diagnosing year-5 failure; Assure Council and Government the next 15 years will achieve IDS/WDS objectives",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2023-spring-gautrain",
+      "year": 2023,
+      "season": "spring",
+      "title": "Gautrain",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2023-spring-gautrain.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2023_spring_gautrain.pdf",
+          "report": "FLE_examiners_report_2023_spring_gautrain.pdf"
+        }
+      },
+      "results": {
+        "sat": 73,
+        "part_a": {
+          "marked": 60,
+          "pass": 38,
+          "fail": 22,
+          "rate": 0.63
+        },
+        "part_b": {
+          "marked": 68,
+          "pass": 27,
+          "fail": 41,
+          "rate": 0.4
+        },
+        "notes": "97% of Part B passers also passed Part A. Two candidates found to have colluded. The questions are about the project as it was in 2004, before procurement. Appendix A text-extractable."
+      },
+      "scenario": {
+        "key_facts": [
+          "The questions are about the project as it was in 2004, before procurement: EIA complete, procurement about to start; FIFA announced 15 May 2004 that SA would host 2010 World Cup.",
+          "Objectives: growth, investment, jobs; urban restructuring; SMME and BBBEE; unstated 2010 ORTIA–Johannesburg operation.",
+          "Scope includes ~15km tunnels, elevated alignment, 10 stations, 1700 property acquisitions, dolomitic rock especially at Centurion, copper-theft exposure."
+        ],
+        "stakeholders": [
+          "project owner",
+          "bidders",
+          "property owners",
+          "Taxis Association",
+          "government",
+          "professional community under BBBEE"
+        ],
+        "constraints": [
+          "neither owner nor bidders readily accept ground-conditions risk",
+          "World Cup deadline in Q5"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Sustainability including societal transformation as a driver",
+            "What the project owner can do in pre-construction"
+          ],
+          "syllabus": [
+            "M5",
+            "M2",
+            "M1",
+            "M3"
+          ],
+          "themes": [
+            "sustainability",
+            "leadership",
+            "procurement",
+            "ethics"
+          ],
+          "examiner_points": [
+            "Appendix A: definitions, scenario opportunities, stakeholder engagement, ISO 14001 family, policy/implementation/audit, procurement, SDGs, supply-chain innovation.",
+            "A strong candidate discussed adjacent-land development at feasibility, beyond the model plan."
+          ],
+          "stated_role": "project owner (actions)",
+          "question_text": "Sustainability including societal transformation as a driver; What the project owner can do in pre-construction",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Key inherent moral issues",
+            "How the owner could encourage ICE Code compliance"
+          ],
+          "syllabus": [
+            "M2",
+            "M5",
+            "M1"
+          ],
+          "themes": [
+            "ethics",
+            "leadership"
+          ],
+          "examiner_points": [
+            "One strong candidate discussed five moral issues not all in the model plan; marks are not deducted for going beyond the plan."
+          ],
+          "question_text": "Key inherent moral issues; How the owner could encourage ICE Code compliance",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Procedures as principal contractor to manage dolomitic-rock H&S risk"
+          ],
+          "syllabus": [
+            "M4",
+            "M2",
+            "M1"
+          ],
+          "themes": [
+            "H&S",
+            "risk",
+            "geotechnical"
+          ],
+          "examiner_points": [
+            "Appendix A: understand scenario risk; develop SMP; implement with culture, competence, method statements, leading/lagging indicators."
+          ],
+          "stated_role": "principal contractor",
+          "question_text": "Procedures as principal contractor to manage dolomitic-rock H&S risk",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "How to allocate ground-conditions risk robustly when neither side will readily accept it"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M4"
+          ],
+          "themes": [
+            "procurement",
+            "risk",
+            "contracts"
+          ],
+          "examiner_points": [
+            "A well-reasoned Build/Finance/Operate approach was accepted even though not in the model plan.",
+            "Plan centres on better information, sharing/capping, insurance, not dumping unquantified dolomite risk."
+          ],
+          "question_text": "How to allocate ground-conditions risk robustly when neither side will readily accept it",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Management options after large copper theft",
+            "How options ensure the World Cup deadline is met"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M2",
+            "M4"
+          ],
+          "themes": [
+            "programme recovery",
+            "risk",
+            "security"
+          ],
+          "examiner_points": [
+            "Appendix A: optioneer, CBA, costed recommendation, then tighter PM (PDCA, EVA, lean, weekly client reporting, risk workshops, One-Team culture)."
+          ],
+          "question_text": "Management options after large copper theft; How options ensure the World Cup deadline is met",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2023-autumn-nieuhaven-tidal-barrier",
+      "year": 2023,
+      "season": "autumn",
+      "title": "Nieuhaven Tidal Barrier",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2023-autumn-nieuhaven-tidal-barrier.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2023_autumn_nieuhaven-tidal-barrier.pdf",
+          "report": "FLE_examiners_report_2023_autumn_nieuhaven-tidal-barrier.pdf"
+        }
+      },
+      "results": {
+        "sat": 136,
+        "part_a": {
+          "marked": 123,
+          "pass": 76,
+          "fail_column_as_printed": 84,
+          "rate": 0.62,
+          "flag": "Fail column 84 does not add with 123 marked and 76 pass; 76/123 is consistent with 62%."
+        },
+        "part_b": {
+          "marked": 135,
+          "pass": 58,
+          "fail": 77,
+          "rate": 0.43
+        },
+        "notes": "Report wording that 41% of Part B passers also passed Part A is flagged as possibly mis-stated. Appendix A image-only (OCR). Q5 event fictional. Based on Boston Barrier, location fictionalised."
+      },
+      "scenario": {
+        "key_facts": [
+          "Town entirely on floodplain; 9 major tidal floods in 200 years; Dec 2013 flooded >800 properties on 55 streets.",
+          "SLR 0.23-0.29m by 2050, 0.44-0.77m by 2100; do-nothing by 2110: permanent loss of >17,000 properties.",
+          "€120m scheme; 1 in 300 (0.33%) standard; NPV benefits €1330m; 66th most deprived.",
+          "362t x 26m x 11m rising sector gate; wet dock gates; long sheet-piled walls; client demonstration project against all 17 SDGs."
+        ],
+        "stakeholders": [
+          "flood/environment client",
+          "port and dock businesses",
+          "Venn Strasse users",
+          "residents",
+          "environmental partners"
+        ],
+        "constraints": [
+          "maintain dock access (phasing, multiple contracts)",
+          "heavy steel and concrete vs SDG aspirations"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Develop an SDMP",
+            "Implement it",
+            "Address social, economic and environmental challenges from partners and stakeholders"
+          ],
+          "syllabus": [
+            "M5",
+            "M2",
+            "M1",
+            "M3"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs",
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "No per-question narrative in the main report; Appendix A (OCR) expects ISO 14001-aligned SDMP, stakeholder-set targets, focused SDGs (e.g. 8-13), TBL, carbon linked to target-cost, not a list of all 17."
+          ],
+          "question_text": "Develop an SDMP; Implement it; Address social, economic and environmental challenges from partners and stakeholders",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Identify project risks",
+            "Develop an SMP",
+            "Implement it"
+          ],
+          "syllabus": [
+            "M4",
+            "M2",
+            "M1",
+            "M3"
+          ],
+          "themes": [
+            "H&S",
+            "risk"
+          ],
+          "examiner_points": [
+            "Appendix A: scenario-specific marine/tidal, lifting, piling, public-interface and temporary-works hazards; structured SMP; leading and lagging indicators; zero-harm culture."
+          ],
+          "question_text": "Identify project risks; Develop an SMP; Implement it",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Recognise flood-risk vs dock-access / phasing / multiple-contract tension",
+            "Use procurement and contract management to maximise collaborative working benefits"
+          ],
+          "syllabus": [
+            "M1",
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "themes": [
+            "procurement",
+            "collaboration",
+            "contracts"
+          ],
+          "examiner_points": [
+            "Appendix A: collaboration benefits in this interface-heavy scheme; client leadership from the outset; single vs multiple providers (brief requires multiple); collaborative forms and supply-chain extension."
+          ],
+          "question_text": "Recognise flood-risk vs dock-access / phasing / multiple-contract tension; Use procurement and contract management to maximise collaborative working benefits",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Project costs",
+            "UN SDG aspirations",
+            "Tension from heavy steel and concrete dependence"
+          ],
+          "syllabus": [
+            "M5",
+            "M3",
+            "M1"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs",
+            "carbon",
+            "value engineering"
+          ],
+          "examiner_points": [
+            "Do not pretend the steel gate and piles are low carbon; use carbon accounting, LCA, VE, TBL, contractual carbon mechanisms."
+          ],
+          "question_text": "Project costs; UN SDG aspirations; Tension from heavy steel and concrete dependence",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Contract implications",
+            "How to rebuild stakeholder relationships"
+          ],
+          "syllabus": [
+            "M1",
+            "M4",
+            "M2",
+            "M3"
+          ],
+          "themes": [
+            "contracts",
+            "incident investigation",
+            "stakeholders",
+            "H&S"
+          ],
+          "examiner_points": [
+            "Event is entirely fictional.",
+            "Appendix A: notices, investigation, dispute avoidance (NEC3 senior representatives); separate external trust rebuild with immediate communication and a stakeholder plan."
+          ],
+          "question_text": "Contract implications; How to rebuild stakeholder relationships",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2024-spring-st-davids-bridge",
+      "year": 2024,
+      "season": "spring",
+      "title": "St David’s Bridge",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2024-spring-st-davids-bridge.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2024_spring_st-davids-bridge.pdf",
+          "report": "FLE_examiners_report_2024_spring_st-davids-bridge.pdf"
+        }
+      },
+      "results": {
+        "sat": 134,
+        "part_a": {
+          "marked": 105,
+          "pass": 71,
+          "fail": 34,
+          "rate": 0.68
+        },
+        "part_b": {
+          "marked": 123,
+          "pass": 64,
+          "fail": 59,
+          "rate": 0.52
+        },
+        "notes": "Q5 event fictional. Reports from this sitting describe a seven-hour exam. Appendix A image-only (OCR)."
+      },
+      "scenario": {
+        "key_facts": [
+          "1934 70m seven-span composite bridge over the Rhondda at Pontypandy; 7.5t weight limit; £2.1m replacement.",
+          "Client wants ECI and 80% of construction cost spent locally via labour and Welsh SMEs.",
+          "Possible reuse of masonry/concrete substructure except rotated west abutment; 3-month service diversions; 12-month max road closure.",
+          "Piers in floodplain; school, STW, substation adjacent; mine workings; artesian groundwater; retain lattice balustrades."
+        ],
+        "stakeholders": [
+          "highway authority",
+          "elderly bus users",
+          "residents on diversion streets",
+          "infants school",
+          "STW",
+          "electricity undertaker",
+          "fish farm",
+          "Welsh SMEs"
+        ],
+        "constraints": [
+          "£2.1m",
+          "12-month closure",
+          "heritage features",
+          "ground conditions"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Impacts on procurement",
+            "On forms of contract",
+            "On contract management"
+          ],
+          "syllabus": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "themes": [
+            "procurement",
+            "ECI",
+            "contracts"
+          ],
+          "examiner_points": [
+            "Strong: ECI vs traditional; early expertise and innovation; Bank Station ICE example (~£63m business-case improvement).",
+            "Weak: generic procurement ignoring ECI, 80% local spend, budget and closure."
+          ],
+          "text_artefacts": [
+            "PDF: 'clients intended' missing apostrophe"
+          ],
+          "question_text": "Impacts on procurement; On forms of contract; On contract management",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "H&S risks apparent at preliminary design",
+            "Managing them during the whole life to achieve zero harm"
+          ],
+          "syllabus": [
+            "M4",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "zero harm",
+            "DfMA"
+          ],
+          "examiner_points": [
+            "Strong: design-stage risks (river, floodplain, school/STW/substation, mines, artesian water, public) and whole-life management including DfMA to cut work at height/over water, not only PPE."
+          ],
+          "question_text": "H&S risks apparent at preliminary design; Managing them during the whole life to achieve zero harm",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "How different parties contribute to objectives and associated risks",
+            "How your leadership style will demonstrably achieve the objectives"
+          ],
+          "syllabus": [
+            "M2",
+            "M1",
+            "M4"
+          ],
+          "themes": [
+            "leadership",
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "High-scoring extract: client duties, CDM, cash-flow, ECI vision motivating collaboration.",
+            "Weak: parties without risks, or management tasks labelled as leadership."
+          ],
+          "question_text": "How different parties contribute to objectives and associated risks; How your leadership style will demonstrably achieve the objectives",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Sustainability of demolition and reconstruction",
+            "Impacts on Pontypandy and the Rhondda valley",
+            "Hidden ethical costs"
+          ],
+          "syllabus": [
+            "M5",
+            "M3"
+          ],
+          "themes": [
+            "sustainability",
+            "ethics",
+            "SDGs"
+          ],
+          "examiner_points": [
+            "Strong: EIA/EMP, river pollution pathways, SDGs 14 and 15, plus hidden ethical costs (elderly, fish farm, who benefits from £2.1m, heritage vs standards).",
+            "Weak: generic SDG lists or environment without ethics."
+          ],
+          "question_text": "Sustainability of demolition and reconstruction; Impacts on Pontypandy and the Rhondda valley; Hidden ethical costs",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Assess project impact",
+            "Appraise recovery options",
+            "Assure the client that objectives will still be achieved"
+          ],
+          "syllabus": [
+            "M1",
+            "M3",
+            "M2"
+          ],
+          "themes": [
+            "programme recovery",
+            "procurement",
+            "supply chain"
+          ],
+          "examiner_points": [
+            "Excellent responses: alternative subcontracting, schedule optimisation, financial reassessment, stakeholder engagement — not only 'find another piler'."
+          ],
+          "question_text": "Assess project impact; Appraise recovery options; Assure the client that objectives will still be achieved",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2024-autumn-cross-bay-link",
+      "year": 2024,
+      "season": "autumn",
+      "title": "Cross Bay Link",
+      "exam_date": "2024-10-15",
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2024-autumn-cross-bay-link.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2024_autumn_cross-bay-link.pdf",
+          "report": "FLE_examiners_report_2024_autumn_cross-bay-link.pdf"
+        }
+      },
+      "results": {
+        "sat": 144,
+        "part_a": {
+          "marked": 116,
+          "pass": 65,
+          "fail": 51,
+          "rate": 0.56
+        },
+        "part_b": {
+          "marked": 144,
+          "pass": 68,
+          "fail": 76,
+          "rate": 0.47
+        },
+        "notes": "Just 9 people who did not pass Part A still passed Part B. No marks for cut-and-paste of the real CBL. Appendix A image-only (OCR); extracted text also had Lorem ipsum placeholders which were ignored. Four clear plagiarism breaches; Part A passes discounted because they cheated in Part B. Same report inconsistent on whether those candidates may resit (both wordings flagged). External Examiner reviewed the marking of 40 (27%) papers and confirmed confidence in consistency (not '40 papers referred').",
+        "plagiarism_clear_breaches": 4,
+        "plagiarism_notes": "Report names four candidates with clear plagiarism breaches. Each achieved a Part A pass; those Part A passes were discounted because they cheated in Part B.",
+        "resit_wording_inconsistent": {
+          "flag": true,
+          "wording_a": "A further attempt is allowed, but a repeat plagiarism finding would mean disqualification.",
+          "wording_b": "Anyone failed for collusion or plagiarism is barred from sitting again.",
+          "note": "Both senses appear in the same report (one allows a further attempt with a warning; the other bars a resit). Flagged; no winner picked. Official sentences are not copied here."
+        },
+        "external_examiner": "The External Examiner reviewed the marking of 40 (27%) papers and confirmed confidence in the consistency of marking."
+      },
+      "scenario": {
+        "key_facts": [
+          "1.8km dual two-lane link to Tseung Kwan O; HK$5,600 million (GBP 560 million); 1.0km marine viaduct + 0.8km road.",
+          "200m double-arch steel main span + two 100m steel side spans; 10,000t structure made in Nantong (>1600km, 8 days by sea), float-over erection; RC units from Guangdong; cranes up to 5,000t.",
+          "Tides to 12m; wind to 320km/h. Also a key section of a 5km coastal walking/cycling loop.",
+          "CEDD aims for a spirit of mutual trust and co-operation among contractors."
+        ],
+        "stakeholders": [
+          "CEDD",
+          "multiple marine/civil contractors",
+          "Nantong and Guangdong fabricators",
+          "Marine and Transport Departments",
+          "TKO communities"
+        ],
+        "constraints": [
+          "weather and tide windows",
+          "cross-border manufacture and shipping",
+          "navigation"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Risks in construction, off-site manufacture and shipping",
+            "Managing them during procurement, design and construction"
+          ],
+          "syllabus": [
+            "M4",
+            "M3",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "risk",
+            "procurement",
+            "supply chain"
+          ],
+          "examiner_points": [
+            "Strong: PESTLE, integrated cross-border supply chain, D&B/ECI, ISO 9001, KPIs, RACI with Marine/TD.",
+            "Weak: generic lists or 'how CBL was built' narrative."
+          ],
+          "question_text": "Risks in construction, off-site manufacture and shipping; Managing them during procurement, design and construction",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Maximise SDG benefits",
+            "To Hong Kong communities and their environment"
+          ],
+          "syllabus": [
+            "M5",
+            "M3"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs",
+            "carbon"
+          ],
+          "examiner_points": [
+            "A pass requires more than a sentence or two on selected SDGs; carbon accounting, waste, TBL are expected.",
+            "Failed candidates often answered theoretically.",
+            "Strong: Brundtland, jobs, wellbeing, materials/waste, CBA and carbon process, SDGs 7, 11, 12, 13."
+          ],
+          "question_text": "Maximise SDG benefits; To Hong Kong communities and their environment",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Management approach",
+            "Leadership approach",
+            "Over a 3+ year multi-stakeholder project, to achieve outcome objectives"
+          ],
+          "syllabus": [
+            "M2",
+            "M1",
+            "M4",
+            "M3"
+          ],
+          "themes": [
+            "leadership",
+            "management",
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "Many failed to differentiate management and leadership.",
+            "Strong: stakeholder mapping, flexible leadership styles by phase, Belbin, live risk register."
+          ],
+          "question_text": "Management approach; Leadership approach; Over a 3+ year multi-stakeholder project, to achieve outcome objectives",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "HSW management",
+            "Throughout the project (not only construction)",
+            "To achieve zero harm"
+          ],
+          "syllabus": [
+            "M4",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "zero harm",
+            "welfare"
+          ],
+          "examiner_points": [
+            "Strong: pre-construction, construction and O&M structure; HAZOP; H&S Plan in pre-tender docs; ISO 9001/45001 contractors.",
+            "Weak: PPE-only or construction-only."
+          ],
+          "question_text": "HSW management; Throughout the project (not only construction); To achieve zero harm",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Manage combined storms, Covid-19 and steel-inflation threats",
+            "Assure CEDD of on-target delivery"
+          ],
+          "syllabus": [
+            "M3",
+            "M1",
+            "M2"
+          ],
+          "themes": [
+            "programme recovery",
+            "value engineering",
+            "contracts"
+          ],
+          "examiner_points": [
+            "Strong: EVM/CPI/SPI, design options (factory welding, early steel order), NEC programme monitoring, reporting to CEDD and communities."
+          ],
+          "question_text": "Manage combined storms, Covid-19 and steel-inflation threats; Assure CEDD of on-target delivery",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2025-spring-withernsea-wwtw",
+      "year": 2025,
+      "season": "spring",
+      "title": "Withernsea Wastewater Treatment Works",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2025-spring-withernsea-wwtw.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2025_spring_withernsea-wwtw.pdf",
+          "report": "FLE_examiners_report_2025_spring_withernsea-wwtw.pdf"
+        }
+      },
+      "results": {
+        "sat": 107,
+        "part_a_resubmissions": 15,
+        "part_b_plagiarism_flags_before_marking": 11,
+        "part_a": {
+          "marked": 92,
+          "pass": 50,
+          "fail": 42,
+          "rate": 0.54
+        },
+        "part_b": {
+          "marked": 107,
+          "pass": 44,
+          "fail": 63,
+          "rate": 0.41
+        },
+        "overall": {
+          "marked": 107,
+          "pass": 37,
+          "fail": 70,
+          "rate": 0.35
+        },
+        "part_a_resubmission": {
+          "n": 15,
+          "pass": 11,
+          "fail": 4,
+          "rate": 0.73
+        },
+        "notes": "Only 3 who failed Part A passed Part B. Q5 found most challenging. 11 Part B papers flagged before marking; in five cases plagiarism was confirmed and those scripts failed. Part A pass marks were discounted where cheating in Part B was evident.",
+        "part_b_plagiarism_confirmed_and_failed": 5
+      },
+      "scenario": {
+        "key_facts": [
+          "1991 STW 180m from cliff; erosion 4m/year; Jan 2021 sea 44m from boundary.",
+          "Population 7,100 winter / 15,000 summer; storm flows untreated; bathing-water concern.",
+          "Q1 options: defend-and-upgrade vs inland new works. After Q1, client adopts Aero-Fac (Gurney Environmental), first/largest UK for this client.",
+          "72,000m2 land; 144,000m3 stored; >25,000m3 escapable per cell — Reservoirs Act 1975; 5.6m cells, 1:3 batters, welded geomembrane, weather-critical."
+        ],
+        "stakeholders": [
+          "water-company client",
+          "Registered Reservoir Engineer",
+          "nominated supplier",
+          "residents",
+          "tourism businesses",
+          "farmers"
+        ],
+        "constraints": [
+          "coastal erosion",
+          "tourism/odour/visual impact",
+          "agricultural land",
+          "first-of-a-kind process for this client"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Identify options",
+            "Evaluate them",
+            "Recommend the most advantageous solution"
+          ],
+          "syllabus": [
+            "M3",
+            "M5",
+            "M1",
+            "M2",
+            "M4"
+          ],
+          "themes": [
+            "project appraisal",
+            "procurement",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Many failed to demonstrate sufficient procurement knowledge (Module 1).",
+            "Strong: problem/goals, two main options, multi-criteria evaluation (technical, CBA, EIA, carbon/PAS 2080, stakeholders), recommendation.",
+            "Aero-Fac decision is given only after Q1."
+          ],
+          "stated_role": "feasibility stage Project Manager",
+          "question_text": "Identify options; Evaluate them; Recommend the most advantageous solution",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Discuss procurement of the works",
+            "Given the client's wish to nominate Aero-Fac",
+            "Advise the client"
+          ],
+          "syllabus": [
+            "M1"
+          ],
+          "themes": [
+            "procurement",
+            "contracts"
+          ],
+          "examiner_points": [
+            "Good answers compared routes then advised; one concluded Two-Stage Design and Build to integrate the nominated supplier."
+          ],
+          "stated_role": "Project Manager for design",
+          "question_text": "Discuss procurement of the works; Given the client's wish to nominate Aero-Fac; Advise the client",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Main construction challenges",
+            "Management interventions",
+            "Leadership interventions"
+          ],
+          "syllabus": [
+            "M2",
+            "M1",
+            "M4",
+            "M5"
+          ],
+          "themes": [
+            "leadership",
+            "management"
+          ],
+          "examiner_points": [
+            "Many failed to differentiate management and leadership.",
+            "Challenges should be site-specific: weather on geomembrane, Reservoirs Act, neighbours, first large Aero-Fac."
+          ],
+          "stated_role": "Construction Manager",
+          "question_text": "Main construction challenges; Management interventions; Leadership interventions",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Design Project Manager H&S role",
+            "Construction Manager H&S role",
+            "Main risks",
+            "Health as well as safety ('safe and well')"
+          ],
+          "syllabus": [
+            "M4",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "welfare",
+            "reservoir safety"
+          ],
+          "examiner_points": [
+            "Strong answers split the two roles and used project-specific risks (deep cells, stored volume, weather, farm/public interface), not only generic hazards."
+          ],
+          "stated_role": "design Project Manager and Construction Manager",
+          "question_text": "Design Project Manager H&S role; Construction Manager H&S role; Main risks; Health as well as safety ('safe and well')",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Governance processes as client Project Director",
+            "Demonstrate VfM for customers",
+            "Demonstrate company sustainability goals are achieved"
+          ],
+          "syllabus": [
+            "M3",
+            "M5"
+          ],
+          "themes": [
+            "governance",
+            "value for money",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Most challenging question.",
+            "A pass on sustainability needs more than a short SDG list (EIA, carbon, waste, TBL).",
+            "Strong: ISO 14001, contract performance reviews, audits, governance board, decision gates."
+          ],
+          "stated_role": "client Project Director",
+          "question_text": "Governance processes as client Project Director; Demonstrate VfM for customers; Demonstrate company sustainability goals are achieved",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2025-autumn-regency-restoration",
+      "year": 2025,
+      "season": "autumn",
+      "title": "Regency Restoration (Landscape Restoration Project)",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2025-autumn-regency-restoration.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2025_autumn_regency-restoration.pdf",
+          "report": "FLE_examiners_report_2025_autumn_regency-restoration.pdf"
+        }
+      },
+      "results": {
+        "sat": 150,
+        "part_a_resubmissions": 10,
+        "part_a": {
+          "marked": 126,
+          "pass": 60,
+          "fail": 65,
+          "rate": 0.48,
+          "plagiarised_fail": 1
+        },
+        "part_b": {
+          "marked": 150,
+          "pass": 82,
+          "fail": 67,
+          "rate": 0.55,
+          "plagiarised_fail": 1
+        },
+        "overall": {
+          "marked": 150,
+          "pass_star": 61,
+          "fail": 89,
+          "rate": 0.41,
+          "notes": "16 passes combined a previously passed Part A with Oct 2025 Part B."
+        },
+        "part_a_resubmission": {
+          "n": 10,
+          "pass": 7,
+          "fail": 3,
+          "rate": 0.7
+        },
+        "notes": "Part B pass rate rose from 41% (spring 2025) to 55%. No marks for online project information. Official table columns include Plagiarised Fail: Part A 1, Part B 1 (do not imply more cases). Flag: report heading 'Spring Examination 2025' is printed above these Autumn 2025 / 150-candidate results; cover and running headers correctly say Autumn 2025 (Version 1 Revision 0 - 16 March 2026). Left as printed."
+      },
+      "scenario": {
+        "key_facts": [
+          "Restore nationally important 18th-century landscape in 120ha parkland: lakes, dams, 6 footbridges, footpaths; £7m; HLF plus limited local-authority funds.",
+          "Three lakes including high-risk Large Lake raised reservoir; Llanarthe downstream; spillway to 50 m3/s; Reservoir Act wording as in PDF.",
+          "Five years, main works April–October when the (still open) park is busiest. Ecology, archaeology, live watercourses, difficult access."
+        ],
+        "stakeholders": [
+          "local-authority client",
+          "HLF",
+          "visitors",
+          "Llanarthe",
+          "ecological and heritage bodies",
+          "volunteers"
+        ],
+        "constraints": [
+          "limited budget",
+          "public access during works",
+          "heritage fabric vs modern dam safety"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "Procure the works as Client PM",
+            "Maintain oversight to achieve outcomes",
+            "With minimal reputational harm"
+          ],
+          "syllabus": [
+            "M1",
+            "M2",
+            "M3"
+          ],
+          "themes": [
+            "procurement",
+            "governance",
+            "reputation"
+          ],
+          "examiner_points": [
+            "Many failed to demonstrate sufficient procurement knowledge.",
+            "Needs a client route plus oversight/reporting to client and HLF aimed at outcomes and reputation."
+          ],
+          "stated_role": "Client Project Manager",
+          "question_text": "Procure the works as Client PM; Maintain oversight to achieve outcomes; With minimal reputational harm",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "Identify external stakeholders",
+            "Involve them",
+            "Find solutions that satisfy competing needs"
+          ],
+          "syllabus": [
+            "M2",
+            "M5",
+            "M4"
+          ],
+          "themes": [
+            "stakeholders"
+          ],
+          "examiner_points": [
+            "A strong script used RACI.",
+            "Competing needs in the paper: dam safety vs heritage, access vs construction, ecology vs works, budget vs 50 m3/s spillway."
+          ],
+          "stated_role": "Design Manager",
+          "question_text": "Identify external stakeholders; Involve them; Find solutions that satisfy competing needs",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Volunteers in construction and subsequent operation",
+            "Assure H&S and welfare of everyone, not only volunteers"
+          ],
+          "syllabus": [
+            "M4",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "welfare",
+            "volunteers"
+          ],
+          "examiner_points": [
+            "Candidates concentrated too much on volunteers rather than everyone (paid staff, visitors, downstream community, volunteers)."
+          ],
+          "question_text": "Volunteers in construction and subsequent operation; Assure H&S and welfare of everyone, not only volunteers",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Recognise limited resources and escalation risk",
+            "Assure client and funder (HLF) that £7m is spent effectively"
+          ],
+          "syllabus": [
+            "M3"
+          ],
+          "themes": [
+            "project appraisal",
+            "value for money",
+            "governance"
+          ],
+          "examiner_points": [
+            "Required project appraisal and financial management, not a plea for more money."
+          ],
+          "question_text": "Recognise limited resources and escalation risk; Assure client and funder (HLF) that £7m is spent effectively",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Minimise construction impacts in a sensitive landscape",
+            "Achieve sustainability outcomes"
+          ],
+          "syllabus": [
+            "M5"
+          ],
+          "themes": [
+            "sustainability",
+            "SDGs",
+            "construction impact"
+          ],
+          "examiner_points": [
+            "Candidates were keen to demonstrate SDGs rather than construction impacts and broader sustainability (EIA, carbon, waste, TBL).",
+            "Strong close tied selected SDGs (1, 6, 9, 12, 13) to jobs, water, spillways, reuse, carbon KPIs."
+          ],
+          "question_text": "Minimise construction impacts in a sensitive landscape; Achieve sustainability outcomes",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    },
+    {
+      "id": "2026-spring-telfjordholme",
+      "year": 2026,
+      "season": "spring",
+      "title": "Telfjordholme Port Expansion",
+      "exam_date": null,
+      "pilot": false,
+      "question_count": 5,
+      "files": {
+        "analysis": "2026-spring-telfjordholme.md",
+        "source_pdf_filenames_not_included": {
+          "scenario": "FLE_scenario_2026_spring_telfjordholme.pdf",
+          "report": "FLE_examiners_report_2026_spring_telfjordholme.pdf"
+        }
+      },
+      "results": {
+        "part_a": {
+          "marked": 74,
+          "pass": 42,
+          "fail": 32,
+          "rate": 0.57
+        },
+        "part_b": {
+          "marked": 94,
+          "pass": 45,
+          "fail": 45,
+          "rate_as_printed": 0.52,
+          "flag": "Official table printed 94 / 45 / 45 / 52%. 45+45=90≠94 and 45/94≈47.9%≠52%. Printed figures are retained; not rewritten as 45/94=52%.",
+          "rate": 0.52
+        },
+        "overall": {
+          "marked": 94,
+          "pass_star": 40,
+          "fail": 54,
+          "rate": 0.43,
+          "notes": "12 passes combined previously passed Part A with March 2026 Part B."
+        },
+        "part_a_resubmission": {
+          "printed": "23 / 7 / 6 / 70%",
+          "flag": "Row does not add; 70% resubmission rate is also given in the narrative and compared with 73% in March 2025."
+        },
+        "notes": "Part B rate consistent with Autumn 2025. Reports disappointed that overall rates are not improving. Part B official table 94/45/45/52% does not add and is flagged; do not treat 45/94 as 52%."
+      },
+      "scenario": {
+        "key_facts": [
+          "Exposed Scandinavian port expansion: 400m western breakwater, 40x22x17m caisson roundhead, 1000m eastern breakwater/revetment, 350m quay, 50ha industrial sites, depths to 10.5m; offshore-wind servicing.",
+          "Sediment transport ~0.7 Mm3/year; storms >5m waves; even in season 3.5-4.0m.",
+          "Part 1 options: 1967-style caissons on limestone; rock armour 20-30t at 1:2.75; or CAUs. Marine or land-based construction.",
+          "Part 2: Cubipod rubble mound adopted; 3D physical models; two summers in a 3-year programme; 15t/22t units; 85 units per 10h shift in fair weather.",
+          "Part 3: Storm Knud, <24h warning, first-season armour placing; exposed filter/core damaged."
+        ],
+        "stakeholders": [
+          "Port Authority",
+          "Local Council",
+          "D&C consortium",
+          "university lab",
+          "CAU patent holder"
+        ],
+        "constraints": [
+          "summer-only breakwater construction",
+          "mobile sand 0-4m over limestone",
+          "patented Cubipods"
+        ]
+      },
+      "questions": [
+        {
+          "number": 1,
+          "limbs": [
+            "As preliminary-design PM, lead a team",
+            "Pick the best option on cost, buildability and sustainability",
+            "For the Port Authority as client"
+          ],
+          "syllabus": [
+            "M2",
+            "M3",
+            "M5"
+          ],
+          "themes": [
+            "leadership",
+            "project appraisal",
+            "sustainability",
+            "value engineering"
+          ],
+          "examiner_points": [
+            "Core element is leading a team to identify the solution; candidates keen to show syllabus knowledge failed to answer that core.",
+            "Strong: MCDA with audit trail, whole-life cost, carbon and construction risk weighting, CAU vs rock, VE, reference-class forecasting, SIPOC workshops."
+          ],
+          "stated_role": "Project Manager for preliminary design",
+          "question_text": "As preliminary-design PM, lead a team; Pick the best option on cost, buildability and sustainability; For the Port Authority as client",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 2,
+          "limbs": [
+            "As D&C consortium tender leader (contractor side)",
+            "Assure the client on quality and sustainability",
+            "Negotiate contract cost/KPI targets",
+            "Assume a form of contract"
+          ],
+          "syllabus": [
+            "M1",
+            "M5",
+            "M3"
+          ],
+          "themes": [
+            "procurement",
+            "contracts",
+            "sustainability"
+          ],
+          "examiner_points": [
+            "Few understood the contractor/tender perspective (report wording about 'reversed' client vs contractor stance is internally messy — flagged).",
+            "Do not write a generic client-procurement essay."
+          ],
+          "stated_role": "leader of a Design & Construct consortium tender",
+          "question_text": "As D&C consortium tender leader (contractor side); Assure the client on quality and sustainability; Negotiate contract cost/KPI targets; Assume a form of contract",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 3,
+          "limbs": [
+            "Contribute to design for constructability as Contract Manager",
+            "Make the most of design expertise",
+            "For sustainable, affordable outcomes"
+          ],
+          "syllabus": [
+            "M1",
+            "M5",
+            "M3",
+            "M2"
+          ],
+          "themes": [
+            "constructability",
+            "sustainability",
+            "value engineering"
+          ],
+          "examiner_points": [
+            "Attracted perhaps the best answers.",
+            "Show method (two summers, underlayer, 85 units/shift, patented units) feeding back into design."
+          ],
+          "stated_role": "Contract Manager",
+          "question_text": "Contribute to design for constructability as Contract Manager; Make the most of design expertise; For sustainable, affordable outcomes",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 4,
+          "limbs": [
+            "Key hazards and associated risks",
+            "Through your leadership, deliver industry-leading safety outcomes"
+          ],
+          "syllabus": [
+            "M4",
+            "M2"
+          ],
+          "themes": [
+            "H&S",
+            "leadership",
+            "risk"
+          ],
+          "examiner_points": [
+            "Better answers were structured H&S management plus leadership, not a hazard list only.",
+            "Appendix A: participation, stop-work, residual risk on drawings/BIM, toolbox talks, operational residual-risk plans."
+          ],
+          "stated_role": "(implied construction/contract leadership)",
+          "question_text": "Key hazards and associated risks; Through your leadership, deliver industry-leading safety outcomes",
+          "question_text_is_limb_labels_only": true
+        },
+        {
+          "number": 5,
+          "limbs": [
+            "Actions as Storm Knud approaches",
+            "After it has passed, assure the client on cost, time and quality impacts"
+          ],
+          "syllabus": [
+            "M4",
+            "M1",
+            "M3"
+          ],
+          "themes": [
+            "H&S",
+            "programme recovery",
+            "contracts"
+          ],
+          "examiner_points": [
+            "Some concentrated on site practicalities but neglected client assurance on cost, time and quality.",
+            "Strong: suspend/evacuate, NEC4 Option C early warning (appendix), joint inspection, compensation-event assessment, EVM/programme/cost update."
+          ],
+          "stated_role": "Contract Manager",
+          "question_text": "Actions as Storm Knud approaches; After it has passed, assure the client on cost, time and quality impacts",
+          "question_text_is_limb_labels_only": true
+        }
+      ]
+    }
+  ],
+  "cross_paper": {
+    "question_totals": {
+      "2019": 6,
+      "2021_spring": 6,
+      "all_later": 5,
+      "all_sittings": 57
+    },
+    "recurring_themes": [
+      {
+        "theme": "H&S / incident / SMP / zero harm",
+        "frequency": "almost every sitting has a dedicated H&S question"
+      },
+      {
+        "theme": "Sustainability / SDGs / carbon / TBL",
+        "frequency": "every sitting"
+      },
+      {
+        "theme": "Procurement / contracts / supply chain",
+        "frequency": "every sitting"
+      },
+      {
+        "theme": "Stakeholders / social licence",
+        "frequency": "most sittings"
+      },
+      {
+        "theme": "Programme recovery / cost shock / client assurance",
+        "frequency": "usually the last question"
+      },
+      {
+        "theme": "Leadership vs management",
+        "frequency": "explicit from 2024 autumn Q3, 2025 spring Q3, 2026 Q1/Q4"
+      },
+      {
+        "theme": "Ethics / ICE Code / corruption",
+        "frequency": "several sittings (notably Wamala Q2, Gautrain Q2, St David's Q4)"
+      },
+      {
+        "theme": "Value engineering / appraisal / VfM / BIM",
+        "frequency": "regular"
+      },
+      {
+        "theme": "Candidate-chosen technical challenge",
+        "frequency": "2021 spring Q6 only; then Part A"
+      }
+    ],
+    "top_examiner_criticisms": [
+      "Not answering every limb of the question",
+      "Generic or pasted NEC/SDG/CDM text not applied to the case study",
+      "SDG answers that are a short list or a tour of all 17 goals, without carbon, TBL, waste, EIA",
+      "Sitting too early; weak Module 1 procurement and Module 3 appraisal; failing Part A almost always means failing Part B",
+      "Failure to distinguish management from leadership",
+      "Poor technique and time management (not first person, no sub-headings, uneven length)",
+      "Part A written as a project narrative rather than further technical learning by 'I'",
+      "Unattributed paste or collusion"
+    ],
+    "prep_priorities_for_2027_03_23_HKT": [
+      "Complete a first-person 500-word Part A Technical Submission with a readable appendix showing further technical learning",
+      "Study all five modules with extra time on M1 procurement and M3 appraisal/VfM",
+      "Practise context -> options -> recommendation -> residual risk, every limb, first person, using case-study numbers",
+      "Drill recurring types: H&S incident, sustainability beyond SDG lists, role-correct procurement, mid-project shock with client assurance, stakeholders/ethics",
+      "Timed 5-question mock marked against that sitting's examiner findings",
+      "Do not search or paste a real project if the 2027 case study is based on one"
+    ]
+  }
+}
