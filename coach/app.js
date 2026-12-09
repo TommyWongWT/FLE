@@ -1,13 +1,61 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
 const STORAGE_KEY = "fle-coach-v1";
+const MOCK_TOTAL_MS = 21600000;
 const FIELDS = [
-  { id: "procurement", title: "Procurement, Contracts & Project Management", detail: "Project scope, procurement, contracts and delivery." },
-  { id: "finance", title: "Project Appraisal & Financial Management", detail: "Funding, appraisal, financial control and value." },
-  { id: "leadership", title: "Management & Leadership", detail: "Leading teams, diversity and stakeholders." },
-  { id: "sustainability", title: "Sustainable Development", detail: "Environmental impact, resilience and whole-life thinking." },
-  { id: "risk", title: "Health, Safety, Welfare & Risk Assessment", detail: "Identifying, assessing and managing risk and safety." },
+  {
+    id: "procurement",
+    code: "M1",
+    title: "Procurement, Contracts & Project Management",
+    detail: "Project scope, procurement, contracts and delivery.",
+    icon: [
+      ["path", { d: "M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z" }],
+      ["path", { d: "M14 2v5h5M9 12h6M9 16h4" }],
+    ],
+  },
+  {
+    id: "finance",
+    code: "M3",
+    title: "Project Appraisal & Financial Management",
+    detail: "Funding, appraisal, financial control and value.",
+    icon: [
+      ["path", { d: "M3 20h18M6 20V11m6 9V6m6 14v-8" }],
+      ["path", { d: "M5 10l7-5 7 4" }],
+    ],
+  },
+  {
+    id: "leadership",
+    code: "M2",
+    title: "Management & Leadership",
+    detail: "Leading teams, diversity and stakeholders.",
+    icon: [
+      ["circle", { cx: "9", cy: "8", r: "3" }],
+      ["circle", { cx: "16.5", cy: "9.5", r: "2.5" }],
+      ["path", { d: "M4 19a5 5 0 0 1 10 0M14 19a4 4 0 0 1 6-1" }],
+    ],
+  },
+  {
+    id: "sustainability",
+    code: "M5",
+    title: "Sustainable Development",
+    detail: "Environmental impact, resilience and whole-life thinking.",
+    icon: [
+      ["path", { d: "M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z" }],
+      ["path", { d: "M2 21c0-3 1.9-5.4 5.1-6.1C9.6 14.3 12 13 13 12" }],
+    ],
+  },
+  {
+    id: "risk",
+    code: "M4",
+    title: "Health, Safety, Welfare & Risk Assessment",
+    detail: "Identifying, assessing and managing risk and safety.",
+    icon: [
+      ["path", { d: "M12 3l8 3.5v5.5c0 4.8-3.4 8.6-8 10-4.6-1.4-8-5.2-8-10V6.5Z" }],
+      ["path", { d: "M12 8.5v4.5M12 16h.01" }],
+    ],
+  },
 ];
 const freshLearning = () => ({ fields: [], lesson: "", lessonFields: [], crosscheck: "", sitting: "" });
 const freshState = () => ({
@@ -109,6 +157,30 @@ function element(tag, text, className) {
   if (className) el.className = className;
   return el;
 }
+function createSvgIcon(shapes, className = "module-icon", size = 20) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.75");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  if (className) svg.setAttribute("class", className);
+  for (const [tag, attrs] of shapes) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    svg.append(node);
+  }
+  return svg;
+}
+function confidenceBadgeClass(confidence) {
+  if (confidence === "Confident") return "confidence-pill badge-confident";
+  if (confidence === "Developing") return "confidence-pill badge-developing";
+  return "confidence-pill badge-needs-work";
+}
 function formatTime(ms) {
   const total = Math.floor(ms / 1000);
   return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60].map((n) => String(n).padStart(2, "0")).join(":");
@@ -129,6 +201,19 @@ function mock() {
 }
 function titleFor(id) { return catalog.find((s) => s.id === id)?.title || id || "No sitting"; }
 
+function renderCountdown() {
+  const el = $("exam-countdown");
+  if (!el) return;
+  const hktNow = new Date(Date.now() + 8 * 3600000);
+  const today = Date.UTC(hktNow.getUTCFullYear(), hktNow.getUTCMonth(), hktNow.getUTCDate());
+  const examDay = Date.UTC(2027, 2, 23);
+  const days = Math.round((examDay - today) / 86400000);
+  const label = element("span", "Target sitting · 23 Mar 2027 HKT", "countdown-label");
+  const status = days > 0 ? `${days} day${days === 1 ? "" : "s"} remaining` : (days === 0 ? "Exam day" : "Sitting completed");
+  const value = element("strong", status, "countdown-value");
+  el.replaceChildren(label, value);
+}
+
 function analysisSitting(id) {
   if (!analysisPack?.sittings || !id) return null;
   const exact = analysisPack.sittings.find((s) => s.id === id);
@@ -143,12 +228,24 @@ function renderAnalysis(target, sittingId) {
   el.replaceChildren();
   const sitting = analysisSitting(sittingId);
   if (!sitting) return;
-  el.append(element("p", `Local analysis pack (${sitting.question_count} questions). Limb labels only; not official question wording.`));
-  const list = document.createElement("ol");
-  for (const question of sitting.questions || []) {
-    list.append(element("li", question.question_text || (question.limbs || []).join("; ")));
-  }
-  el.append(list);
+  const panel = element("div", undefined, "analysis-panel");
+  const header = element("div", undefined, "analysis-header");
+  header.append(
+    element("span", `Local analysis pack (${sitting.question_count} questions)`, "analysis-title"),
+    element("span", "Limb labels only; not official question wording.", "analysis-note"),
+  );
+  const list = element("ol", undefined, "analysis-list");
+  (sitting.questions || []).forEach((question, index) => {
+    const item = document.createElement("li");
+    const num = question.number || index + 1;
+    item.append(
+      element("span", `Q${num}`, "q-badge"),
+      element("span", question.question_text || (question.limbs || []).join("; ")),
+    );
+    list.append(item);
+  });
+  panel.append(header, list);
+  el.append(panel);
 }
 
 function fillSelect(id, value) {
@@ -193,14 +290,18 @@ function renderLearning() {
     const box = document.createElement("input");
     box.type = "checkbox";
     box.checked = l.fields.includes(field.id);
+    label.classList.toggle("is-selected", box.checked);
     box.addEventListener("change", () => {
       l.fields = FIELDS.filter((item) => item.id === field.id ? box.checked : l.fields.includes(item.id)).map((item) => item.id);
+      label.classList.toggle("is-selected", box.checked);
       save();
       renderLearningStatus();
     });
-    const description = element("span", field.title);
-    description.append(element("small", field.detail));
-    label.append(box, description);
+    const body = element("div", undefined, "field-card-body");
+    const top = element("div", undefined, "field-card-top");
+    top.append(element("span", field.code, "module-code"), createSvgIcon(field.icon));
+    body.append(top, element("span", field.title, "field-title"), element("small", field.detail));
+    label.append(box, body);
     fields.append(label);
   }
   $("learn-lesson").value = l.lesson;
@@ -227,7 +328,13 @@ function renderAttempts() {
   list.replaceChildren();
   if (!state.attempts.length) list.append(element("p", "No attempts yet.", "muted"));
   for (const item of [...state.attempts].reverse()) {
-    const button = element("button", `${item.question || "Untitled question"} · ${titleFor(item.sitting)}`, item.id === currentAttempt ? "selected" : "");
+    const button = element("button", undefined, item.id === currentAttempt ? "selected" : "");
+    const textWrap = element("span");
+    textWrap.append(
+      element("span", item.question || "Untitled question"),
+      element("span", `${titleFor(item.sitting)} · ${formatTime(item.elapsed)}`, "item-meta"),
+    );
+    button.append(textWrap);
     button.addEventListener("click", () => { pause("practice"); currentAttempt = item.id; renderAttempts(); renderAttempt(); });
     list.append(button);
   }
@@ -249,7 +356,10 @@ function renderTopics() {
   list.replaceChildren();
   if (!state.topics.length) list.append(element("p", "No topics yet.", "muted"));
   for (const item of [...state.topics].reverse()) {
-    const button = element("button", `${item.title || "Untitled topic"} · ${item.confidence}`, item.id === currentTopic ? "selected" : "");
+    const button = element("button", undefined, item.id === currentTopic ? "selected" : "");
+    const titleSpan = element("span", item.title || "Untitled topic");
+    const badge = element("span", item.confidence, confidenceBadgeClass(item.confidence));
+    button.append(titleSpan, badge);
     button.addEventListener("click", () => { currentTopic = item.id; renderTopics(); renderTopic(); });
     list.append(button);
   }
@@ -265,20 +375,61 @@ function renderTopic() {
 function renderProgress() {
   const summary = $("progress-summary");
   summary.replaceChildren();
-  for (const [number, label] of [[state.attempts.length, "Attempts"], [formatTime(state.attempts.reduce((sum, a) => sum + a.elapsed, 0)), "Practice time"], [state.topics.filter((t) => t.confidence === "Needs work").length, "Topics needing work"]]) {
+  const practisedIds = new Set(state.attempts.map((a) => a.sitting).filter((id) => catalog.some((s) => s.id === id)));
+  const stats = [
+    [state.attempts.length, "Attempts"],
+    [`${practisedIds.size} / ${catalog.length}`, "Sittings practised"],
+    [formatTime(state.attempts.reduce((sum, a) => sum + a.elapsed, 0)), "Practice time"],
+    [state.topics.filter((t) => t.confidence === "Needs work").length, "Topics needing work"],
+  ];
+  for (const [number, label] of stats) {
     const stat = element("div", undefined, "stat");
     stat.append(element("strong", String(number)), element("span", label));
     summary.append(stat);
   }
+  const sittingsGrid = $("progress-sittings");
+  if (sittingsGrid) {
+    sittingsGrid.replaceChildren();
+    const counts = new Map();
+    for (const a of state.attempts) {
+      if (a.sitting) counts.set(a.sitting, (counts.get(a.sitting) || 0) + 1);
+    }
+    for (const sitting of catalog) {
+      const count = counts.get(sitting.id) || 0;
+      const chip = element("div", undefined, `sitting-chip${count > 0 ? " is-covered" : ""}`);
+      const info = element("div");
+      info.append(
+        element("span", sitting.title, "sitting-chip-title"),
+        element("span", `${sitting.year}${sitting.season ? ` ${sitting.season}` : ""} · ${sitting.question_count} Qs`, "sitting-chip-year"),
+      );
+      const countBadge = element("span", `${count} ${count === 1 ? "attempt" : "attempts"}`, "sitting-chip-count");
+      chip.append(info, countBadge);
+      sittingsGrid.append(chip);
+    }
+  }
   const attempts = $("progress-attempts");
   attempts.replaceChildren();
   if (!state.attempts.length) attempts.append(element("p", "No practice recorded yet.", "muted"));
-  for (const a of [...state.attempts].reverse()) attempts.append(element("div", `${a.date.slice(0, 10)} · ${titleFor(a.sitting)} · ${a.question || "Untitled"} · ${formatTime(a.elapsed)}${a.fields?.length ? ` · Focus: ${fieldNames(a.fields)}` : ""}${a.next ? ` · Next: ${a.next}` : ""}`, "progress-item"));
+  for (const a of [...state.attempts].reverse()) {
+    const row = element("div", undefined, "progress-item");
+    row.append(
+      element("span", `${a.date.slice(0, 10)} · ${titleFor(a.sitting)} · ${a.question || "Untitled"}${a.fields?.length ? ` · Focus: ${fieldNames(a.fields)}` : ""}${a.next ? ` · Next: ${a.next}` : ""}`),
+      element("span", formatTime(a.elapsed), "muted"),
+    );
+    attempts.append(row);
+  }
   const topics = $("progress-topics");
   topics.replaceChildren();
   const needingWork = state.topics.filter((t) => t.confidence !== "Confident");
   if (!needingWork.length) topics.append(element("p", "No weaknesses recorded yet.", "muted"));
-  for (const t of needingWork) topics.append(element("div", `${t.title || "Untitled"} · ${t.confidence}${t.next ? ` · Next: ${t.next}` : ""}`, "progress-item"));
+  for (const t of needingWork) {
+    const row = element("div", undefined, "progress-item");
+    row.append(
+      element("span", `${t.title || "Untitled"}${t.next ? ` · Next: ${t.next}` : ""}`),
+      element("span", t.confidence, confidenceBadgeClass(t.confidence)),
+    );
+    topics.append(row);
+  }
 }
 function renderMock() {
   fillSelect("mock-sitting", state.mock.sitting);
@@ -300,15 +451,45 @@ function renderMock() {
   });
   renderClocks();
 }
+function countVisibleWords(raw) {
+  let text = String(raw || "").replace(/<!--[\s\S]*?-->/g, " ");
+  if (text.startsWith("---")) {
+    const end = text.indexOf("\n---", 3);
+    if (end !== -1) text = text.slice(end + 4);
+  }
+  text = text.replace(/^#+\s*/gm, "").replace(/[*_`]+/g, " ");
+  const matches = text.match(/\b[A-Za-z0-9_'-]+\b/g);
+  return matches ? matches.length : 0;
+}
+function renderSubmissionWordCount() {
+  const pill = $("submission-wordcount");
+  if (!pill) return;
+  const count = countVisibleWords(state.submission.draft);
+  let band = "below";
+  let status = "below band";
+  if (count >= 400 && count <= 600) {
+    band = "in-band";
+    status = "inside band";
+  } else if (count > 600) {
+    band = "above";
+    status = "above band";
+  }
+  pill.dataset.band = band;
+  pill.textContent = `${count} ${count === 1 ? "word" : "words"} · target 400–600 (${status})`;
+}
 function renderSubmission() {
   for (const key of ["evidence", "criteria", "draft", "feedback", "crosscheck"]) $(`submission-${key}`).value = state.submission[key] ?? "";
+  renderSubmissionWordCount();
 }
 function renderClocks() {
   $("practice-time").textContent = formatTime(attempt()?.elapsed || 0);
   $("practice-toggle").textContent = clocks.practice.running ? "Pause timer" : "Start timer";
-  $("mock-time").textContent = formatTime(Math.max(0, 21600000 - mock().elapsed));
+  const elapsedMock = mock().elapsed;
+  $("mock-time").textContent = formatTime(Math.max(0, MOCK_TOTAL_MS - elapsedMock));
   $("mock-session").textContent = `Session: ${formatTime(clocks.mock.session)}`;
   $("mock-toggle").textContent = clocks.mock.running ? "Pause mock" : "Start / resume mock";
+  const progressBar = $("mock-progress-fill");
+  if (progressBar) progressBar.value = Math.min(100, (elapsedMock / MOCK_TOTAL_MS) * 100);
 }
 function tick(name) {
   const clock = clocks[name];
@@ -318,7 +499,7 @@ function tick(name) {
   clock.last = now;
   if (name === "practice" && attempt()) attempt().elapsed += delta;
   if (name === "mock") {
-    const remaining = Math.max(0, 21600000 - mock().elapsed);
+    const remaining = Math.max(0, MOCK_TOTAL_MS - mock().elapsed);
     const counted = Math.min(delta, remaining);
     mock().elapsed += counted;
     clock.session += counted;
@@ -326,7 +507,7 @@ function tick(name) {
       clock.reminded = true;
       notice("Session goal reached. You can pause now or keep going.");
     }
-    if (mock().elapsed >= 21600000) {
+    if (mock().elapsed >= MOCK_TOTAL_MS) {
       clock.running = false;
       notice("Six hours of mock working time completed. Review your answers and timing.");
     }
@@ -398,6 +579,7 @@ async function checkApi() {
 }
 
 async function start() {
+  renderCountdown();
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     state = stored ? JSON.parse(stored) : freshState();
@@ -453,6 +635,7 @@ async function start() {
     learning().sitting = event.target.value;
     save();
     showLinks("learn-links", learning().sitting, false);
+    renderAnalysis("learn-analysis", learning().sitting);
   });
   $("learn-generate").addEventListener("click", () => {
     const l = learning();
@@ -489,7 +672,10 @@ async function start() {
   });
   $("new-attempt").addEventListener("click", () => createAttempt());
   bindFields("attempt", ["sitting", "question", "context", "answer", "evidence", "feedback", "crosscheck", "next"], attempt, (key) => {
-    if (key === "sitting") showLinks("document-links", attempt().sitting);
+    if (key === "sitting") {
+      showLinks("document-links", attempt().sitting);
+      renderAnalysis("attempt-analysis", attempt().sitting);
+    }
     if (key === "sitting" || key === "question") renderAttempts();
   });
   $("delete-attempt").addEventListener("click", () => {
@@ -552,14 +738,16 @@ async function start() {
   $("mock-toggle").addEventListener("click", () => {
     if (clocks.mock.running) pause("mock");
     else if (!state.mock.sitting) notice("Select a sitting before starting the mock.");
-    else if (mock().elapsed >= 21600000) notice("The mock is complete. Reset the timer to start again.");
+    else if (mock().elapsed >= MOCK_TOTAL_MS) notice("The mock is complete. Reset the timer to start again.");
     else { clocks.mock.running = true; clocks.mock.last = Date.now(); clocks.mock.session = 0; clocks.mock.reminded = false; renderClocks(); }
   });
   $("mock-reset").addEventListener("click", () => {
     if (!confirm("Reset this sitting's mock timer and question checklist? Your attempts and mock review notes are kept.")) return;
     pause("mock"); mock().elapsed = 0; mock().checks = Array(questionCount(state.mock.sitting)).fill(false); clocks.mock.session = 0; save(); renderMock();
   });
-  bindFields("submission", ["evidence", "criteria", "draft", "feedback", "crosscheck"], () => state.submission);
+  bindFields("submission", ["evidence", "criteria", "draft", "feedback", "crosscheck"], () => state.submission, (key) => {
+    if (key === "draft") renderSubmissionWordCount();
+  });
   $("submission-review").addEventListener("click", () => {
     const s = state.submission;
     if (!s.evidence.trim() && !s.draft.trim()) { notice("Add project evidence or a draft before requesting feedback."); return; }
