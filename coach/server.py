@@ -284,6 +284,7 @@ class Handler(BaseHTTPRequestHandler):
             "/assets/mock-atelier.png": (ROOT / "assets" / "mock-atelier.png", "image/png"),
             "/assets/submission-monograph.png": (ROOT / "assets" / "submission-monograph.png", "image/png"),
             "/assets/paper-grain.svg": (ROOT / "assets" / "paper-grain.svg", "image/svg+xml; charset=utf-8"),
+            "/assets/favicon.svg": (ROOT / "assets" / "favicon.svg", "image/svg+xml; charset=utf-8"),
         }
         entry = files.get(parsed.path)
         if not entry:

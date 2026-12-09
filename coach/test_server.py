@@ -242,6 +242,7 @@ class ServerTests(unittest.TestCase):
             ("/assets/mock-atelier.png", "image/png"),
             ("/assets/submission-monograph.png", "image/png"),
             ("/assets/paper-grain.svg", "image/svg+xml; charset=utf-8"),
+            ("/assets/favicon.svg", "image/svg+xml; charset=utf-8"),
         ):
             with self.subTest(route=route):
                 status, content_type, raw = self.get_raw(route)

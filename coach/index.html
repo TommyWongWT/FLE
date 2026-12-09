@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Local study studio for the ICE Further Learning Exam — syllabus focus, past-paper practice, mock endurance timer, and technical submission preparation.">
   <title>FLE Study Coach</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
@@ -32,21 +33,50 @@
         <span class="countdown-label">Target sitting · 23 Mar 2027 HKT</span>
         <strong class="countdown-value">Calculating…</strong>
       </div>
-      <div class="top-actions">
-        <button id="api-check" class="secondary">Check APIs</button>
+      <button id="settings-toggle" class="secondary topbar-btn" type="button" aria-expanded="false" aria-controls="settings-drawer">
+        <span id="settings-dot" class="status-dot" data-state="unchecked" aria-hidden="true"></span>
+        <span>Settings &amp; Backup</span>
+      </button>
+    </div>
+  </header>
+
+  <section id="settings-drawer" class="settings-drawer" hidden aria-label="API settings and backup">
+    <div class="settings-drawer-inner">
+      <div class="settings-group">
+        <span class="settings-label">AI providers</span>
+        <button id="api-check" class="secondary" type="button">Check APIs</button>
         <div class="api-statuses" aria-live="polite">
           <span id="api-status">Grok: not checked</span>
           <span id="gemini-api-status">Gemini: not checked</span>
           <span class="api-note">Model information only; generation and billing not verified.</span>
         </div>
-        <button id="export" class="secondary">Export backup</button>
+      </div>
+      <div class="settings-group">
+        <span class="settings-label">Local backup</span>
+        <button id="export" class="secondary" type="button">Export backup</button>
         <label class="button secondary" for="import">Import backup</label>
         <input id="import" type="file" accept=".json,application/json" hidden>
       </div>
+      <button id="settings-close" class="ghost-btn" type="button">Close</button>
     </div>
-  </header>
+  </section>
 
-  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="active-timer-bar" class="active-timer-bar" hidden aria-live="polite">
+    <div class="active-timer-inner">
+      <span class="active-timer-badge" aria-hidden="true">ACTIVE TIMER</span>
+      <span id="active-timer-label" class="active-timer-label">Timer running</span>
+      <strong id="active-timer-clock" class="active-timer-clock">00:00:00</strong>
+      <div class="active-timer-actions">
+        <button id="active-timer-pause" class="secondary" type="button">Pause</button>
+        <button id="active-timer-jump" class="secondary" type="button">Open tab →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="notice-wrap" class="notice-wrap" data-tone="info" hidden>
+    <span id="notice" role="status" aria-live="polite"></span>
+    <button id="notice-close" class="toast-close" type="button" aria-label="Dismiss notification">×</button>
+  </div>
 
   <div class="layout">
     <aside class="sidebar">
@@ -115,7 +145,7 @@
           <div class="studio-hero-copy">
             <p class="eyebrow">YOUR STUDY PATH</p>
             <h2>Choose what to learn</h2>
-            <p class="lead">Select one or more fields, learn at your own pace, then try a past-paper question.</p>
+            <p class="lead">Pick a focus module if helpful, choose a past-paper question, and start drafting unaided in seconds.</p>
             <div class="datum-strip">
               <div class="datum"><strong>5</strong><span>Compulsory modules</span></div>
               <div class="datum"><strong>11</strong><span>Catalogued sittings</span></div>
@@ -127,42 +157,70 @@
           </figure>
         </div>
 
+        <div id="quick-start" class="quick-start">
+          <div id="quick-plan-card" class="quick-card"></div>
+          <div id="quick-resume-card" class="quick-card"></div>
+        </div>
+
         <div class="card">
           <div class="card-step-header">
             <span class="step-num" aria-hidden="true">01</span>
-            <h3>1. Choose your fields</h3>
+            <h3>1. Choose your study focus <span class="muted">(optional)</span></h3>
           </div>
-          <p>These five fields follow the compulsory modules in ICE's <a href="https://www.ice.org.uk/media/330jhpa4/ice-exams-syllabus.pdf" target="_blank" rel="noopener noreferrer">exam syllabus</a>. All remain relevant to the exam; your selection is a study focus, not an exemption.</p>
+          <p>These five fields follow the compulsory modules in ICE's <a href="https://www.ice.org.uk/media/330jhpa4/ice-exams-syllabus.pdf" target="_blank" rel="noopener noreferrer">exam syllabus</a>. Selecting a focus highlights matching past-paper questions below.</p>
           <div id="learn-fields" class="field-grid"></div>
           <p id="learn-selection" class="muted selection-summary"></p>
         </div>
 
-        <div class="card">
+        <div class="card" id="learn-paper-card">
           <div class="card-step-header">
             <span class="step-num" aria-hidden="true">02</span>
-            <h3>2. Learn and check your understanding</h3>
+            <h3>2. Pick a past-paper sitting &amp; question</h3>
           </div>
-          <p class="muted">Generate a short lesson, a fictional example and original self-check questions. Review AI output against ICE's current syllabus and reliable sources.</p>
-          <div class="callout">The selected field names, but not your notes or answers, are sent as study data to xAI when you request a lesson. Charges may apply. AI-generated material is not official ICE guidance.</div>
-          <button id="learn-generate">Create lesson with Grok</button>
-          <p id="lesson-fields" class="muted"></p>
-          <label>Your lesson and notes<textarea id="learn-lesson" rows="12" placeholder="Your lesson will appear here. You can also write your own notes."></textarea></label>
-          <div class="callout">A Gemini cross-check sends the lesson and its field names to Google. Do not include confidential information or official documents. Both AI opinions can be wrong; charges may apply.</div>
-          <button id="learn-crosscheck-button" class="secondary">Cross-check lesson with Gemini</button>
-          <label>Gemini cross-check <span class="muted">(rerun after changing your lesson)</span><textarea id="learn-crosscheck" rows="6" placeholder="Gemini's separate cross-check appears here."></textarea></label>
-        </div>
-
-        <div class="card">
-          <div class="card-step-header">
-            <span class="step-num" aria-hidden="true">03</span>
-            <h3>3. Test yourself with a past paper</h3>
-          </div>
-          <p>Choose a sitting, open its scenario, and select a question yourself. The catalog does not map questions to fields, so check that the question fits your focus. Avoid the examiner's report until after your unaided attempt.</p>
+          <p>Choose a sitting to inspect its local limb breakdown, open the official scenario on Drive, and launch a pre-filled attempt with one click. Avoid the examiner's report until after your unaided attempt.</p>
           <label>Past-paper sitting<select id="learn-sitting"></select></label>
           <div id="learn-links" class="links"></div>
           <div id="learn-analysis" class="analysis-slot"></div>
-          <button id="learn-practice">Start past-paper attempt</button>
+          <button id="learn-practice" type="button">Start blank past-paper attempt</button>
         </div>
+
+        <details id="learn-lesson-panel" class="card studio-disclosure">
+          <summary class="disclosure-summary">
+            <span class="card-step-header">
+              <span class="step-num" aria-hidden="true">03</span>
+              <span>Optional AI refresher lesson <span class="muted">(Grok + Gemini)</span></span>
+            </span>
+            <span class="disclosure-hint">Expand to generate a short module primer</span>
+          </summary>
+          <div class="disclosure-body">
+            <p class="muted">Generate a short lesson, a fictional example and original self-check questions. Review AI output against ICE's current syllabus and reliable sources.</p>
+            <details class="privacy-note">
+              <summary>AI data &amp; billing notice</summary>
+              <p>Grok receives only the selected field names (not your notes). Cross-checking with Gemini sends the lesson text and field names to Google. Neither is official ICE guidance; charges may apply.</p>
+            </details>
+            <div class="actions">
+              <button id="learn-generate" type="button">Create lesson with Grok</button>
+              <button id="learn-crosscheck-button" class="secondary" type="button">Cross-check lesson with Gemini</button>
+            </div>
+            <p id="lesson-fields" class="muted"></p>
+            <div class="ai-output-box" data-ai-box="learn-lesson">
+              <div class="ai-output-head">
+                <label for="learn-lesson">Your lesson and notes</label>
+                <div class="ai-output-actions"></div>
+              </div>
+              <div class="markdown-view" hidden></div>
+              <textarea id="learn-lesson" rows="10" placeholder="Your lesson will appear here. You can also write your own notes."></textarea>
+            </div>
+            <div class="ai-output-box" data-ai-box="learn-crosscheck">
+              <div class="ai-output-head">
+                <label for="learn-crosscheck">Gemini cross-check <span class="muted">(rerun after changing your lesson)</span></label>
+                <div class="ai-output-actions"></div>
+              </div>
+              <div class="markdown-view" hidden></div>
+              <textarea id="learn-crosscheck" rows="6" placeholder="Gemini's separate cross-check appears here."></textarea>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section id="practice" class="tab" hidden>
@@ -170,9 +228,9 @@
           <div>
             <p class="eyebrow">01 / DIAGNOSE &amp; PRACTICE</p>
             <h2>Practice &amp; review</h2>
-            <p>Write unaided first. Pause whenever you need to.</p>
+            <p>Write unaided first, then reveal evidence and request feedback in focused steps.</p>
           </div>
-          <button id="new-attempt">+ New attempt</button>
+          <button id="new-attempt" type="button">+ New attempt</button>
         </div>
         <div class="grid">
           <aside class="card">
@@ -188,36 +246,113 @@
                 <path d="M37 22l3 3"/>
               </svg>
               <p class="empty-title">Start a new attempt to choose a sitting and write your answer.</p>
-              <p class="muted">Draft unaided before opening the examiner's report or requesting review.</p>
+              <p class="muted">Or pick any question directly from Start learning to pre-fill its sitting, role, and limbs.</p>
             </div>
             <div id="attempt-editor" hidden>
-              <div class="row">
-                <label>Sitting<select id="attempt-sitting"></select></label>
-                <label>Question number / title<input id="attempt-question" placeholder="e.g. Question 1"></label>
+              <div class="attempt-meta-bar">
+                <div class="row">
+                  <label>Sitting<select id="attempt-sitting"></select></label>
+                  <label>Question number / title<input id="attempt-question" list="question-suggestions" placeholder="e.g. Question 1"><datalist id="question-suggestions"></datalist></label>
+                </div>
+                <div class="attempt-status-row">
+                  <span id="attempt-fields" class="muted"></span>
+                  <span id="attempt-save-status" class="save-status" aria-live="polite">Saved</span>
+                </div>
               </div>
-              <p id="attempt-fields" class="muted"></p>
-              <div id="document-links" class="links"></div>
-              <div id="attempt-analysis" class="analysis-slot"></div>
-              <label>Question and relevant scenario context<textarea id="attempt-context" rows="4" placeholder="Summarise the question and relevant scenario details."></textarea></label>
-              <label>Your answer<textarea id="attempt-answer" rows="10" placeholder="Write your own answer here..."></textarea></label>
-              <div class="timer">
-                <span>Active time <strong id="practice-time">00:00:00</strong></span>
-                <button id="practice-toggle" class="secondary">Start timer</button>
-                <span class="muted">Stop or pause anytime; time is not an exam limit.</span>
+
+              <div class="step-tabs" role="tablist" aria-label="Attempt workflow steps">
+                <button type="button" class="step-tab active" data-practice-step="write" role="tab" aria-selected="true">1. Write unaided</button>
+                <button type="button" class="step-tab" data-practice-step="review" role="tab" aria-selected="false">2. Evidence &amp; AI review</button>
+                <button type="button" class="step-tab" data-practice-step="reflect" role="tab" aria-selected="false">3. Next action</button>
               </div>
-              <label>Evidence for review <span class="muted">(optional)</span><textarea id="attempt-evidence" rows="4" placeholder="Add your own notes on guidance or the examiner's report, with document and page references."></textarea></label>
-              <div class="editor-divider"><span>AI review &amp; challenge</span></div>
-              <div class="callout">AI feedback is an estimate, not an official mark. The sitting, question, selected fields, answer and evidence are sent to xAI when you request feedback. Do not include confidential project information or upload official documents. API charges may apply.</div>
-              <div class="actions">
-                <button id="review">Review my answer</button>
-                <button id="challenge" class="secondary">Challenge my reasoning</button>
+
+              <div data-practice-pane="write" class="step-pane">
+                <div class="writing-split">
+                  <div class="reference-pane">
+                    <div id="document-links" class="links"></div>
+                    <div id="attempt-limbs" class="limb-box"></div>
+                    <div id="attempt-analysis" class="analysis-slot"></div>
+                    <label>Question and relevant scenario context<textarea id="attempt-context" rows="5" placeholder="Summarise the question, named role, and key scenario constraints."></textarea></label>
+                  </div>
+                  <div class="writing-pane">
+                    <div class="writing-toolbar">
+                      <div class="timer">
+                        <span>Active time <strong id="practice-time">00:00:00</strong></span>
+                        <button id="practice-toggle" class="secondary" type="button">Start timer</button>
+                      </div>
+                      <div class="writing-tools">
+                        <span id="attempt-wordcount" class="wordcount-pill">0 words</span>
+                        <button id="insert-fle-outline" class="secondary" type="button">Insert 4-part FLE outline</button>
+                      </div>
+                    </div>
+                    <label>Your answer<textarea id="attempt-answer" rows="16" placeholder="Write your own unaided answer here..."></textarea></label>
+                    <div class="pane-footer">
+                      <button type="button" class="secondary" data-goto-practice-step="review">Finished writing? Go to Evidence &amp; AI review →</button>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <label>Grok feedback / challenge<textarea id="attempt-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea></label>
-              <div class="callout">Cross-checking sends the sitting, selected fields, question/context, answer, review evidence and Grok feedback above to Google Gemini. Do not send confidential information or official documents. Both AI opinions may be wrong; check official sources. Charges may apply.</div>
-              <button id="attempt-crosscheck-button" class="secondary">Cross-check with Gemini</button>
-              <label>Gemini cross-check <span class="muted">(rerun after changing your answer or Grok feedback)</span><textarea id="attempt-crosscheck" rows="8" placeholder="Gemini's separate cross-check appears here."></textarea></label>
-              <label>Next action<textarea id="attempt-next" rows="2" placeholder="What will you improve next?"></textarea></label>
-              <button id="delete-attempt" class="danger">Delete attempt</button>
+
+              <div data-practice-pane="review" class="step-pane" hidden>
+                <div id="examiner-notes-box" class="examiner-notes-box">
+                  <div class="examiner-notes-head">
+                    <div>
+                      <strong>Examiner-report check</strong>
+                      <p class="muted">Keep this closed until your unaided attempt is complete.</p>
+                    </div>
+                    <button id="reveal-examiner-notes" class="secondary" type="button">Reveal local examiner-report notes</button>
+                  </div>
+                  <div id="examiner-notes-content" hidden>
+                    <ul id="examiner-notes-list" class="examiner-points-list"></ul>
+                    <button id="copy-examiner-notes" class="secondary" type="button">Add to evidence</button>
+                  </div>
+                </div>
+
+                <label>Evidence for review <span class="muted">(optional)</span><textarea id="attempt-evidence" rows="4" placeholder="Add your own notes on guidance or the examiner's report, with document and page references."></textarea></label>
+
+                <details class="privacy-note">
+                  <summary>AI review &amp; cross-check disclosure</summary>
+                  <p>Review/Challenge sends the sitting, question, selected fields, answer, and evidence to xAI. Cross-check sends that material plus Grok's feedback to Google Gemini. Do not send confidential project info or official documents; API charges may apply.</p>
+                </details>
+
+                <div class="actions">
+                  <button id="review" type="button">Review my answer</button>
+                  <button id="challenge" class="secondary" type="button">Challenge my reasoning</button>
+                  <button id="attempt-crosscheck-button" class="secondary" type="button">Cross-check with Gemini</button>
+                </div>
+
+                <div class="ai-output-box" data-ai-box="attempt-feedback">
+                  <div class="ai-output-head">
+                    <label for="attempt-feedback">Grok feedback / challenge</label>
+                    <div class="ai-output-actions"></div>
+                  </div>
+                  <div class="markdown-view" hidden></div>
+                  <textarea id="attempt-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea>
+                </div>
+
+                <div class="ai-output-box" data-ai-box="attempt-crosscheck">
+                  <div class="ai-output-head">
+                    <label for="attempt-crosscheck">Gemini cross-check <span class="muted">(rerun after changing your answer or Grok feedback)</span></label>
+                    <div class="ai-output-actions"></div>
+                  </div>
+                  <div class="markdown-view" hidden></div>
+                  <textarea id="attempt-crosscheck" rows="8" placeholder="Gemini's separate cross-check appears here."></textarea>
+                </div>
+
+                <div class="pane-footer">
+                  <button type="button" class="secondary" data-goto-practice-step="reflect">Continue to Next action →</button>
+                </div>
+              </div>
+
+              <div data-practice-pane="reflect" class="step-pane" hidden>
+                <label>Next action<textarea id="attempt-next" rows="3" placeholder="What specific gap or habit will you improve next?"></textarea></label>
+                <div class="actions">
+                  <button id="log-weakness" class="secondary" type="button">+ Log weakness in Syllabus &amp; notes</button>
+                </div>
+                <div class="danger-zone">
+                  <button id="delete-attempt" class="danger" type="button">Delete attempt</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -230,7 +365,7 @@
             <h2>Syllabus &amp; notes</h2>
             <p>Build your own map using the <a id="syllabus-link" target="_blank" rel="noopener noreferrer">official syllabus on Drive</a>; check it is current. Link topics to sittings and questions.</p>
           </div>
-          <button id="new-topic">+ Add topic</button>
+          <button id="new-topic" type="button">+ Add topic</button>
         </div>
         <div class="grid">
           <aside class="card">
@@ -259,7 +394,7 @@
               </div>
               <label>Learning notes and scenario examples<textarea id="topic-notes" rows="10" placeholder="Capture what you learned, and how it applies."></textarea></label>
               <label>Next action<input id="topic-next" placeholder="e.g. Revisit risk allocation"></label>
-              <button id="delete-topic" class="danger">Delete topic</button>
+              <button id="delete-topic" class="danger" type="button">Delete topic</button>
             </div>
           </div>
         </div>
@@ -314,14 +449,14 @@
             </div>
           </div>
           <div class="actions">
-            <button id="mock-toggle">Start mock</button>
-            <button id="mock-reset" class="secondary">Reset mock timer</button>
+            <button id="mock-toggle" type="button">Start mock</button>
+            <button id="mock-reset" class="secondary" type="button">Reset mock timer</button>
           </div>
-          <p class="muted">The session goal is a reminder, not a limit. Pausing, closing or hiding the page stops the timer. The checklist follows the selected sitting's question count. Create one practice attempt per question; answers are saved in the browser and also under fle/&lt;sitting-id&gt;/attempts/.</p>
+          <p class="muted">The session goal is a reminder, not a limit. The timer stays visible in the top bar while you write in Practice &amp; review. Pausing, closing or hiding the page stops the timer.</p>
           <div id="mock-links" class="links"></div>
           <div id="mock-analysis" class="analysis-slot"></div>
           <h3>Question checklist</h3>
-          <div id="mock-checklist"></div>
+          <div id="mock-checklist" class="mock-checklist-list"></div>
           <label>Mock review and next actions<textarea id="mock-notes" rows="5" placeholder="Reflect on timing, coverage and recurring issues."></textarea></label>
         </div>
       </section>
@@ -338,22 +473,53 @@
           </figure>
         </div>
         <div class="card">
-          <p>Check the <a href="https://ice.org.uk/your-career/professional-qualification-support/getting-professionally-qualified/further-learning-exam" target="_blank" rel="noopener noreferrer">current ICE requirements</a> and guidance yourself. AI cannot verify requirements unless you supply them.</p>
-          <label>Project evidence inventory<textarea id="submission-evidence" rows="7" placeholder="Record your role, decisions, technical evidence, outcomes and gaps. Avoid confidential details."></textarea></label>
-          <label>Requirements or criteria to check<textarea id="submission-criteria" rows="5" placeholder="Summarise current requirements with a source and date."></textarea></label>
-          <label>
-            <span class="label-header">
-              <span>Draft or review notes</span>
-              <span id="submission-wordcount" class="wordcount-pill" data-band="below">0 words · target 400–600</span>
-            </span>
-            <textarea id="submission-draft" rows="8" placeholder="Develop your own submission here."></textarea>
-          </label>
-          <div class="callout">When you request review, these three fields are sent to xAI. Do not send confidential project information or official documents. Feedback is an AI estimate, not an ICE assessment.</div>
-          <button id="submission-review">Review submission</button>
-          <label>Grok feedback<textarea id="submission-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea></label>
-          <div class="callout">Cross-checking sends the project evidence, requirements, draft and Grok feedback above to Google Gemini. Do not send confidential information or official documents. Both AI opinions may be wrong; check official sources. Charges may apply.</div>
-          <button id="submission-crosscheck-button" class="secondary">Cross-check with Gemini</button>
-          <label>Gemini cross-check <span class="muted">(rerun after changing your draft or Grok feedback)</span><textarea id="submission-crosscheck" rows="8" placeholder="Gemini's separate cross-check appears here."></textarea></label>
+          <div class="step-tabs" role="tablist" aria-label="Technical submission workflow">
+            <button type="button" class="step-tab active" data-submission-step="draft" role="tab" aria-selected="true">1. Evidence &amp; draft</button>
+            <button type="button" class="step-tab" data-submission-step="review" role="tab" aria-selected="false">2. AI review &amp; cross-check</button>
+          </div>
+
+          <div data-submission-pane="draft" class="step-pane">
+            <p>Check the <a href="https://ice.org.uk/your-career/professional-qualification-support/getting-professionally-qualified/further-learning-exam" target="_blank" rel="noopener noreferrer">current ICE requirements</a> and guidance yourself. AI cannot verify requirements unless you supply them.</p>
+            <label>Project evidence inventory<textarea id="submission-evidence" rows="6" placeholder="Record your role, decisions, technical evidence, outcomes and gaps. Avoid confidential details."></textarea></label>
+            <label>Requirements or criteria to check<textarea id="submission-criteria" rows="4" placeholder="Summarise current requirements with a source and date."></textarea></label>
+            <label>
+              <span class="label-header">
+                <span>Draft or review notes</span>
+                <span id="submission-wordcount" class="wordcount-pill" data-band="below">0 words · target 400–600</span>
+              </span>
+              <textarea id="submission-draft" rows="10" placeholder="Develop your own submission here."></textarea>
+            </label>
+            <div class="pane-footer">
+              <button type="button" class="secondary" data-goto-submission-step="review">Continue to AI review &amp; cross-check →</button>
+            </div>
+          </div>
+
+          <div data-submission-pane="review" class="step-pane" hidden>
+            <details class="privacy-note">
+              <summary>AI review &amp; cross-check disclosure</summary>
+              <p>Review sends your evidence inventory, requirements, and draft to xAI. Cross-check sends those fields plus Grok's feedback to Google Gemini. Feedback is an AI estimate, not an ICE assessment; do not send confidential data.</p>
+            </details>
+            <div class="actions">
+              <button id="submission-review" type="button">Review submission</button>
+              <button id="submission-crosscheck-button" class="secondary" type="button">Cross-check with Gemini</button>
+            </div>
+            <div class="ai-output-box" data-ai-box="submission-feedback">
+              <div class="ai-output-head">
+                <label for="submission-feedback">Grok feedback</label>
+                <div class="ai-output-actions"></div>
+              </div>
+              <div class="markdown-view" hidden></div>
+              <textarea id="submission-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea>
+            </div>
+            <div class="ai-output-box" data-ai-box="submission-crosscheck">
+              <div class="ai-output-head">
+                <label for="submission-crosscheck">Gemini cross-check <span class="muted">(rerun after changing your draft or Grok feedback)</span></label>
+                <div class="ai-output-actions"></div>
+              </div>
+              <div class="markdown-view" hidden></div>
+              <textarea id="submission-crosscheck" rows="8" placeholder="Gemini's separate cross-check appears here."></textarea>
+            </div>
+          </div>
         </div>
       </section>
 
