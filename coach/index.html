@@ -3,44 +3,145 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local study studio for the ICE Further Learning Exam — syllabus focus, past-paper practice, mock endurance timer, and technical submission preparation.">
   <title>FLE Study Coach</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>FLE Study Coach</h1><p>Make progress, one session at a time.</p></div>
-    <div class="top-actions">
-      <button id="api-check" class="secondary">Check APIs</button>
-      <div class="api-statuses" aria-live="polite">
-        <span id="api-status">Grok: not checked</span>
-        <span id="gemini-api-status">Gemini: not checked</span>
-        <span class="api-note">Model information only; generation and billing not verified.</span>
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="7" stroke-opacity="0.35"/>
+          <path d="M8 30h24"/>
+          <path d="M11 30V20a9 9 0 0 1 18 0v10"/>
+          <path d="M15 30v-7a5 5 0 0 1 10 0v7" stroke-opacity="0.7"/>
+          <path d="M20 7v6M16.5 10.5L20 7l3.5 3.5" class="accent-stroke"/>
+        </svg>
       </div>
-      <button id="export" class="secondary">Export backup</button><label class="button secondary" for="import">Import backup</label><input id="import" type="file" accept=".json,application/json" hidden>
+      <div>
+        <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+        <h1>FLE Study Coach</h1>
+        <p class="topbar-sub">Make progress, one session at a time.</p>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div id="exam-countdown" class="countdown-card" aria-live="polite">
+        <span class="countdown-label">Target sitting · 23 Mar 2027 HKT</span>
+        <strong class="countdown-value">Calculating…</strong>
+      </div>
+      <div class="top-actions">
+        <button id="api-check" class="secondary">Check APIs</button>
+        <div class="api-statuses" aria-live="polite">
+          <span id="api-status">Grok: not checked</span>
+          <span id="gemini-api-status">Gemini: not checked</span>
+          <span class="api-note">Model information only; generation and billing not verified.</span>
+        </div>
+        <button id="export" class="secondary">Export backup</button>
+        <label class="button secondary" for="import">Import backup</label>
+        <input id="import" type="file" accept=".json,application/json" hidden>
+      </div>
     </div>
   </header>
+
   <div id="notice" role="status" aria-live="polite"></div>
+
   <div class="layout">
-    <nav aria-label="Study sections">
-      <button data-tab="learn" class="active">Start learning</button>
-      <button data-tab="practice">Practice &amp; review</button>
-      <button data-tab="topics">Syllabus &amp; notes</button>
-      <button data-tab="progress">Progress tracker</button>
-      <button data-tab="mock">Mock exam</button>
-      <button data-tab="submission">Technical submission</button>
-    </nav>
+    <aside class="sidebar">
+      <nav aria-label="Study sections">
+        <button data-tab="learn" class="active">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v17H4.5A2.5 2.5 0 0 0 2 22V5.5Z"/>
+            <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5Z"/>
+          </svg>
+          <span>Start learning</span>
+        </button>
+        <button data-tab="practice">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"/>
+            <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+          </svg>
+          <span>Practice &amp; review</span>
+        </button>
+        <button data-tab="topics">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v3m0 0-5 11m5-11 5 11"/>
+            <path d="M8.5 15h7"/>
+          </svg>
+          <span>Syllabus &amp; notes</span>
+        </button>
+        <button data-tab="progress">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 20h16"/>
+            <path d="M7 20v-6m5 6V9m5 11v-9"/>
+          </svg>
+          <span>Progress tracker</span>
+        </button>
+        <button data-tab="mock">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v4l2.5 2"/>
+            <path d="M9.5 3h5"/>
+          </svg>
+          <span>Mock exam</span>
+        </button>
+        <button data-tab="submission">
+          <svg class="nav-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v5h5M9 13h6M9 17h4"/>
+          </svg>
+          <span>Technical submission</span>
+        </button>
+      </nav>
+
+      <div class="milestones-box">
+        <p class="eyebrow">2027 HKT KEY DATES</p>
+        <dl class="milestone-list">
+          <div><dt>Application</dt><dd>15 Feb 2027</dd></div>
+          <div><dt>TS upload</dt><dd>5 Mar 2027</dd></div>
+          <div><dt>Online exam</dt><dd>23 Mar 2027</dd></div>
+          <div><dt>Results</dt><dd>13 Jul 2027</dd></div>
+        </dl>
+        <p class="milestone-note">Verify deadlines on ice.org.uk.</p>
+      </div>
+    </aside>
+
     <main>
       <section id="learn" class="tab">
-        <div class="section-heading"><div><p class="eyebrow">YOUR STUDY PATH</p><h2>Choose what to learn</h2><p>Select one or more fields, learn at your own pace, then try a past-paper question.</p></div></div>
+        <div class="studio-hero">
+          <div class="studio-hero-copy">
+            <p class="eyebrow">YOUR STUDY PATH</p>
+            <h2>Choose what to learn</h2>
+            <p class="lead">Select one or more fields, learn at your own pace, then try a past-paper question.</p>
+            <div class="datum-strip">
+              <div class="datum"><strong>5</strong><span>Compulsory modules</span></div>
+              <div class="datum"><strong>11</strong><span>Catalogued sittings</span></div>
+              <div class="datum"><strong>6h + 1h</strong><span>Exam format</span></div>
+            </div>
+          </div>
+          <figure class="art-frame studio-hero-art">
+            <img src="/assets/hero-infrastructure.png" alt="Architectural ink-and-wash illustration of a cable-stayed bridge, viaduct arches, and coastal tidal barrier" width="960" height="540">
+          </figure>
+        </div>
+
         <div class="card">
-          <h3>1. Choose your fields</h3>
+          <div class="card-step-header">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3>1. Choose your fields</h3>
+          </div>
           <p>These five fields follow the compulsory modules in ICE's <a href="https://www.ice.org.uk/media/330jhpa4/ice-exams-syllabus.pdf" target="_blank" rel="noopener noreferrer">exam syllabus</a>. All remain relevant to the exam; your selection is a study focus, not an exemption.</p>
           <div id="learn-fields" class="field-grid"></div>
-          <p id="learn-selection" class="muted"></p>
+          <p id="learn-selection" class="muted selection-summary"></p>
         </div>
+
         <div class="card">
-          <h3>2. Learn and check your understanding</h3>
+          <div class="card-step-header">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3>2. Learn and check your understanding</h3>
+          </div>
           <p class="muted">Generate a short lesson, a fictional example and original self-check questions. Review AI output against ICE's current syllabus and reliable sources.</p>
           <div class="callout">The selected field names, but not your notes or answers, are sent as study data to xAI when you request a lesson. Charges may apply. AI-generated material is not official ICE guidance.</div>
           <button id="learn-generate">Create lesson with Grok</button>
@@ -50,32 +151,67 @@
           <button id="learn-crosscheck-button" class="secondary">Cross-check lesson with Gemini</button>
           <label>Gemini cross-check <span class="muted">(rerun after changing your lesson)</span><textarea id="learn-crosscheck" rows="6" placeholder="Gemini's separate cross-check appears here."></textarea></label>
         </div>
+
         <div class="card">
-          <h3>3. Test yourself with a past paper</h3>
+          <div class="card-step-header">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3>3. Test yourself with a past paper</h3>
+          </div>
           <p>Choose a sitting, open its scenario, and select a question yourself. The catalog does not map questions to fields, so check that the question fits your focus. Avoid the examiner's report until after your unaided attempt.</p>
           <label>Past-paper sitting<select id="learn-sitting"></select></label>
           <div id="learn-links" class="links"></div>
-          <div id="learn-analysis" class="muted"></div>
+          <div id="learn-analysis" class="analysis-slot"></div>
           <button id="learn-practice">Start past-paper attempt</button>
         </div>
       </section>
+
       <section id="practice" class="tab" hidden>
-        <div class="section-heading"><div><p class="eyebrow">01 / DIAGNOSE &amp; PRACTICE</p><h2>Practice &amp; review</h2><p>Write unaided first. Pause whenever you need to.</p></div><button id="new-attempt">+ New attempt</button></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 / DIAGNOSE &amp; PRACTICE</p>
+            <h2>Practice &amp; review</h2>
+            <p>Write unaided first. Pause whenever you need to.</p>
+          </div>
+          <button id="new-attempt">+ New attempt</button>
+        </div>
         <div class="grid">
-          <aside class="card"><h3>Your attempts</h3><div id="attempt-list" class="item-list"></div></aside>
+          <aside class="card">
+            <h3>Your attempts</h3>
+            <div id="attempt-list" class="item-list"></div>
+          </aside>
           <div class="card">
-            <div id="attempt-empty" class="empty">Start a new attempt to choose a sitting and write your answer.</div>
+            <div id="attempt-empty" class="empty">
+              <svg class="empty-emblem" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" stroke-dasharray="3 4" stroke-opacity="0.45"/>
+                <path d="M21 43h22"/>
+                <path d="M27 38l-3 1 1-3 15-15a2.1 2.1 0 0 1 3 3L27 38Z"/>
+                <path d="M37 22l3 3"/>
+              </svg>
+              <p class="empty-title">Start a new attempt to choose a sitting and write your answer.</p>
+              <p class="muted">Draft unaided before opening the examiner's report or requesting review.</p>
+            </div>
             <div id="attempt-editor" hidden>
-              <div class="row"><label>Sitting<select id="attempt-sitting"></select></label><label>Question number / title<input id="attempt-question" placeholder="e.g. Question 1"></label></div>
+              <div class="row">
+                <label>Sitting<select id="attempt-sitting"></select></label>
+                <label>Question number / title<input id="attempt-question" placeholder="e.g. Question 1"></label>
+              </div>
               <p id="attempt-fields" class="muted"></p>
               <div id="document-links" class="links"></div>
-              <div id="attempt-analysis" class="muted"></div>
+              <div id="attempt-analysis" class="analysis-slot"></div>
               <label>Question and relevant scenario context<textarea id="attempt-context" rows="4" placeholder="Summarise the question and relevant scenario details."></textarea></label>
               <label>Your answer<textarea id="attempt-answer" rows="10" placeholder="Write your own answer here..."></textarea></label>
-              <div class="timer"><span>Active time <strong id="practice-time">00:00:00</strong></span><button id="practice-toggle" class="secondary">Start timer</button><span class="muted">Stop or pause anytime; time is not an exam limit.</span></div>
+              <div class="timer">
+                <span>Active time <strong id="practice-time">00:00:00</strong></span>
+                <button id="practice-toggle" class="secondary">Start timer</button>
+                <span class="muted">Stop or pause anytime; time is not an exam limit.</span>
+              </div>
               <label>Evidence for review <span class="muted">(optional)</span><textarea id="attempt-evidence" rows="4" placeholder="Add your own notes on guidance or the examiner's report, with document and page references."></textarea></label>
+              <div class="editor-divider"><span>AI review &amp; challenge</span></div>
               <div class="callout">AI feedback is an estimate, not an official mark. The sitting, question, selected fields, answer and evidence are sent to xAI when you request feedback. Do not include confidential project information or upload official documents. API charges may apply.</div>
-              <div class="actions"><button id="review">Review my answer</button><button id="challenge" class="secondary">Challenge my reasoning</button></div>
+              <div class="actions">
+                <button id="review">Review my answer</button>
+                <button id="challenge" class="secondary">Challenge my reasoning</button>
+              </div>
               <label>Grok feedback / challenge<textarea id="attempt-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea></label>
               <div class="callout">Cross-checking sends the sitting, selected fields, question/context, answer, review evidence and Grok feedback above to Google Gemini. Do not send confidential information or official documents. Both AI opinions may be wrong; check official sources. Charges may apply.</div>
               <button id="attempt-crosscheck-button" class="secondary">Cross-check with Gemini</button>
@@ -86,36 +222,132 @@
           </div>
         </div>
       </section>
+
       <section id="topics" class="tab" hidden>
-        <div class="section-heading"><div><p class="eyebrow">02 / LEARN</p><h2>Syllabus &amp; notes</h2><p>Build your own map using the <a id="syllabus-link" target="_blank" rel="noopener noreferrer">official syllabus on Drive</a>; check it is current. Link topics to sittings and questions.</p></div><button id="new-topic">+ Add topic</button></div>
-        <div class="grid"><aside class="card"><h3>Topics &amp; weaknesses</h3><div id="topic-list" class="item-list"></div></aside><div class="card"><div id="topic-empty" class="empty">Add a topic to start your syllabus map.</div><div id="topic-editor" hidden>
-          <div class="row"><label>Topic<input id="topic-title" placeholder="e.g. Risk management"></label><label>Confidence<select id="topic-confidence"><option>Needs work</option><option>Developing</option><option>Confident</option></select></label></div>
-          <div class="row"><label>Related sitting<select id="topic-sitting"></select></label><label>Related question<input id="topic-question" placeholder="e.g. Question 2"></label></div>
-          <label>Learning notes and scenario examples<textarea id="topic-notes" rows="10" placeholder="Capture what you learned, and how it applies."></textarea></label>
-          <label>Next action<input id="topic-next" placeholder="e.g. Revisit risk allocation"></label><button id="delete-topic" class="danger">Delete topic</button>
-        </div></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / LEARN</p>
+            <h2>Syllabus &amp; notes</h2>
+            <p>Build your own map using the <a id="syllabus-link" target="_blank" rel="noopener noreferrer">official syllabus on Drive</a>; check it is current. Link topics to sittings and questions.</p>
+          </div>
+          <button id="new-topic">+ Add topic</button>
+        </div>
+        <div class="grid">
+          <aside class="card">
+            <h3>Topics &amp; weaknesses</h3>
+            <div id="topic-list" class="item-list"></div>
+          </aside>
+          <div class="card">
+            <div id="topic-empty" class="empty">
+              <svg class="empty-emblem" viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="32" cy="18" r="4"/>
+                <path d="M32 14v-3m0 11v5m0-5-11 25m11-25 11 25"/>
+                <path d="M24 38h16"/>
+                <path d="M18 47a20 20 0 0 0 28 0" stroke-dasharray="3 3" stroke-opacity="0.55"/>
+              </svg>
+              <p class="empty-title">Add a topic to start your syllabus map.</p>
+              <p class="muted">Track confidence levels, cross-reference sittings, and capture reusable lessons.</p>
+            </div>
+            <div id="topic-editor" hidden>
+              <div class="row">
+                <label>Topic<input id="topic-title" placeholder="e.g. Risk management"></label>
+                <label>Confidence<select id="topic-confidence"><option>Needs work</option><option>Developing</option><option>Confident</option></select></label>
+              </div>
+              <div class="row">
+                <label>Related sitting<select id="topic-sitting"></select></label>
+                <label>Related question<input id="topic-question" placeholder="e.g. Question 2"></label>
+              </div>
+              <label>Learning notes and scenario examples<textarea id="topic-notes" rows="10" placeholder="Capture what you learned, and how it applies."></textarea></label>
+              <label>Next action<input id="topic-next" placeholder="e.g. Revisit risk allocation"></label>
+              <button id="delete-topic" class="danger">Delete topic</button>
+            </div>
+          </div>
+        </div>
       </section>
+
       <section id="progress" class="tab" hidden>
-        <div class="section-heading"><div><p class="eyebrow">03 / REPEAT</p><h2>Progress tracker</h2><p>Your practice history and recurring areas to revisit.</p></div></div>
-        <div id="progress-summary" class="stats"></div><div class="card"><h3>Attempts</h3><div id="progress-attempts"></div></div><div class="card"><h3>Weaknesses &amp; next actions</h3><div id="progress-topics"></div></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / REPEAT</p>
+            <h2>Progress tracker</h2>
+            <p>Your practice history and recurring areas to revisit.</p>
+          </div>
+        </div>
+        <div id="progress-summary" class="stats"></div>
+        <div class="card">
+          <h3>Past-paper sitting coverage</h3>
+          <p class="muted">Track which of the 11 catalogued sittings have at least one saved practice attempt.</p>
+          <div id="progress-sittings" class="sitting-grid"></div>
+        </div>
+        <div class="card">
+          <h3>Attempts</h3>
+          <div id="progress-attempts"></div>
+        </div>
+        <div class="card">
+          <h3>Weaknesses &amp; next actions</h3>
+          <div id="progress-topics"></div>
+        </div>
       </section>
+
       <section id="mock" class="tab" hidden>
-        <div class="section-heading"><div><p class="eyebrow">04 / BUILD ENDURANCE</p><h2>Mock exam</h2><p>Practice the sitting's actual number of questions over six hours of working time. Breaks are separate and do not count while paused. Two earlier sittings have six questions; the others have five.</p></div></div>
-        <div class="card"><div class="row"><label>Mock sitting<select id="mock-sitting"></select></label><label>Session goal (minutes)<input id="mock-goal" type="number" min="1" max="360" value="30"></label></div>
-          <div class="mock-clock"><span>Working time remaining</span><strong id="mock-time">06:00:00</strong><span id="mock-session">Session: 00:00:00</span></div>
-          <div class="actions"><button id="mock-toggle">Start mock</button><button id="mock-reset" class="secondary">Reset mock timer</button></div>
+        <div class="studio-banner">
+          <div class="studio-banner-copy">
+            <p class="eyebrow">04 / BUILD ENDURANCE</p>
+            <h2>Mock exam</h2>
+            <p>Practice the sitting's actual number of questions over six hours of working time. Breaks are separate and do not count while paused. Two earlier sittings have six questions; the others have five.</p>
+          </div>
+          <figure class="art-frame art-frame-compact">
+            <img src="/assets/mock-atelier.png" alt="Architectural ink-and-wash illustration of a civil engineer's drafting desk overlooking a stone bridge" width="960" height="540">
+          </figure>
+        </div>
+        <div class="card">
+          <div class="row">
+            <label>Mock sitting<select id="mock-sitting"></select></label>
+            <label>Session goal (minutes)<input id="mock-goal" type="number" min="1" max="360" value="30"></label>
+          </div>
+          <div class="mock-clock">
+            <span class="mock-clock-label">Working time remaining</span>
+            <strong id="mock-time">06:00:00</strong>
+            <span id="mock-session">Session: 00:00:00</span>
+            <div class="mock-progress-track">
+              <progress id="mock-progress-fill" class="mock-progress-fill" max="100" value="0" aria-label="Six-hour mock working time elapsed"></progress>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="mock-toggle">Start mock</button>
+            <button id="mock-reset" class="secondary">Reset mock timer</button>
+          </div>
           <p class="muted">The session goal is a reminder, not a limit. Pausing, closing or hiding the page stops the timer. The checklist follows the selected sitting's question count. Create one practice attempt per question; answers are saved in the browser and also under fle/&lt;sitting-id&gt;/attempts/.</p>
-          <div id="mock-links" class="links"></div><div id="mock-analysis" class="muted"></div><h3>Question checklist</h3><div id="mock-checklist"></div>
+          <div id="mock-links" class="links"></div>
+          <div id="mock-analysis" class="analysis-slot"></div>
+          <h3>Question checklist</h3>
+          <div id="mock-checklist"></div>
           <label>Mock review and next actions<textarea id="mock-notes" rows="5" placeholder="Reflect on timing, coverage and recurring issues."></textarea></label>
         </div>
       </section>
+
       <section id="submission" class="tab" hidden>
-        <div class="section-heading"><div><p class="eyebrow">05 / PROJECT EVIDENCE</p><h2>Technical submission</h2><p>Develop your own evidence alongside exam practice. The working draft and word counter live in fle/technical-submission/. Upload deadline: 5 March 2027 (HKT date from ICE key membership dates; recheck before upload). Keep confidential data out of this public repo.</p></div></div>
+        <div class="studio-banner">
+          <div class="studio-banner-copy">
+            <p class="eyebrow">05 / PROJECT EVIDENCE</p>
+            <h2>Technical submission</h2>
+            <p>Develop your own evidence alongside exam practice. The working draft and word counter live in <code>fle/technical-submission/</code>. Upload deadline: <strong>5 March 2027</strong> (HKT date from ICE key membership dates; recheck before upload). Keep confidential data out of this public repo.</p>
+          </div>
+          <figure class="art-frame art-frame-compact">
+            <img src="/assets/submission-monograph.png" alt="Architectural ink-and-wash illustration of a sustainable coastal engineering walkway and waterworks pavilion" width="960" height="540">
+          </figure>
+        </div>
         <div class="card">
           <p>Check the <a href="https://ice.org.uk/your-career/professional-qualification-support/getting-professionally-qualified/further-learning-exam" target="_blank" rel="noopener noreferrer">current ICE requirements</a> and guidance yourself. AI cannot verify requirements unless you supply them.</p>
           <label>Project evidence inventory<textarea id="submission-evidence" rows="7" placeholder="Record your role, decisions, technical evidence, outcomes and gaps. Avoid confidential details."></textarea></label>
           <label>Requirements or criteria to check<textarea id="submission-criteria" rows="5" placeholder="Summarise current requirements with a source and date."></textarea></label>
-          <label>Draft or review notes<textarea id="submission-draft" rows="8" placeholder="Develop your own submission here."></textarea></label>
+          <label>
+            <span class="label-header">
+              <span>Draft or review notes</span>
+              <span id="submission-wordcount" class="wordcount-pill" data-band="below">0 words · target 400–600</span>
+            </span>
+            <textarea id="submission-draft" rows="8" placeholder="Develop your own submission here."></textarea>
+          </label>
           <div class="callout">When you request review, these three fields are sent to xAI. Do not send confidential project information or official documents. Feedback is an AI estimate, not an ICE assessment.</div>
           <button id="submission-review">Review submission</button>
           <label>Grok feedback<textarea id="submission-feedback" rows="8" placeholder="Feedback appears here and can be edited."></textarea></label>
@@ -124,6 +356,7 @@
           <label>Gemini cross-check <span class="muted">(rerun after changing your draft or Grok feedback)</span><textarea id="submission-crosscheck" rows="8" placeholder="Gemini's separate cross-check appears here."></textarea></label>
         </div>
       </section>
+
       <footer>Browser storage still holds a working copy. Practice attempts are also written to fle/&lt;sitting-id&gt;/attempts/ and the local catalog database. Export backups regularly. Official documents remain in the private Drive folder.</footer>
     </main>
   </div>

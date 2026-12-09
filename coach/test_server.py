@@ -226,6 +226,31 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(status, 500)
         self.assertIn("Could not read", result["error"])
 
+    def get_raw(self, path, host=None):
+        port = self.server.server_port
+        connection = HTTPConnection("127.0.0.1", port)
+        connection.request("GET", path, headers={"Host": host or f"127.0.0.1:{port}"})
+        response = connection.getresponse()
+        raw = response.read()
+        content_type = response.getheader("Content-Type")
+        connection.close()
+        return response.status, content_type, raw
+
+    def test_static_assets_are_served_with_strict_allowlist(self):
+        for route, expected_type in (
+            ("/assets/hero-infrastructure.png", "image/png"),
+            ("/assets/mock-atelier.png", "image/png"),
+            ("/assets/submission-monograph.png", "image/png"),
+            ("/assets/paper-grain.svg", "image/svg+xml; charset=utf-8"),
+        ):
+            with self.subTest(route=route):
+                status, content_type, raw = self.get_raw(route)
+                self.assertEqual(status, 200)
+                self.assertEqual(content_type, expected_type)
+                self.assertGreater(len(raw), 100)
+        self.assertEqual(self.get_raw("/assets/nonexistent.png")[0], 404)
+        self.assertEqual(self.get_raw("/assets/hero-infrastructure.png", host="example.com")[0], 403)
+
 
 
 if __name__ == "__main__":

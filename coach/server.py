@@ -280,6 +280,10 @@ class Handler(BaseHTTPRequestHandler):
             "/style.css": (ROOT / "style.css", "text/css; charset=utf-8"),
             "/api/sittings": (CATALOG, "application/json; charset=utf-8"),
             "/api/analysis": (ANALYSIS, "application/json; charset=utf-8"),
+            "/assets/hero-infrastructure.png": (ROOT / "assets" / "hero-infrastructure.png", "image/png"),
+            "/assets/mock-atelier.png": (ROOT / "assets" / "mock-atelier.png", "image/png"),
+            "/assets/submission-monograph.png": (ROOT / "assets" / "submission-monograph.png", "image/png"),
+            "/assets/paper-grain.svg": (ROOT / "assets" / "paper-grain.svg", "image/svg+xml; charset=utf-8"),
         }
         entry = files.get(parsed.path)
         if not entry:
